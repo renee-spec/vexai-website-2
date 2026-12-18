@@ -104,6 +104,26 @@ button {
   border-radius: 4px;
 }
 
+/* ── visually hidden, still read by search engines and screen readers */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* without JavaScript nothing may stay hidden */
+.no-js .rv,
+.no-js .hero-in > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 /* ── generic scroll reveal ─────────────────── */
 .rv {
   opacity: 0;
@@ -707,8 +727,31 @@ section {
 .offers {
   margin-top: clamp(44px, 6vw, 80px);
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
+}
+.card.big .tag {
+  margin-bottom: 14px;
+}
+.offers-extra-label {
+  margin: clamp(36px, 4vw, 52px) 0 14px;
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  color: var(--ink-45);
+}
+.offers-extra {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.card.small {
+  padding: clamp(20px, 2.2vw, 28px);
+}
+.card.small h3 {
+  font-size: 1.15rem;
+}
+.card.small p {
+  font-size: 0.95rem;
 }
 .offers .side {
   display: grid;
@@ -840,7 +883,8 @@ section {
   font-weight: 500;
 }
 @media (max-width: 860px) {
-  .offers {
+  .offers,
+  .offers-extra {
     grid-template-columns: 1fr;
   }
   .card.big {
@@ -934,6 +978,24 @@ section {
   border: 1px solid var(--line);
   border-radius: var(--r-cell);
   background: var(--paper-2);
+}
+.form-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.95rem;
+}
+.form-privacy {
+  margin: 0;
+  color: var(--ink-45);
+  font-size: 0.85rem;
+}
+.form-privacy a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.lead-form .btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
 }
 .form-ok strong {
   display: block;
@@ -1094,6 +1156,12 @@ footer {
   margin: 14px auto 0;
   text-align: center;
 }
+.foot-legal {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  color: var(--ink-45);
+}
 
 /* ── sticky contact pill ───────────────────── */
 .pillzone {
@@ -1164,20 +1232,23 @@ footer {
 }
 /* floating booking trigger lives inside the pill, styled identically */
 
-/* ── cookie banner ─────────────────────────── */
+/* ── cookie banner: compact bar, bottom left ─ */
 .consent {
   position: fixed;
-  left: max(20px, env(safe-area-inset-left));
-  bottom: max(20px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
   z-index: 55;
-  width: min(360px, calc(100vw - 40px));
+  width: min(440px, calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 20px;
-  box-shadow: 0 14px 44px rgba(10, 13, 22, 0.16);
-  font-size: 0.85rem;
-  line-height: 1.5;
+  border-radius: 14px;
+  padding: 10px 10px 10px 16px;
+  box-shadow: 0 10px 30px rgba(10, 13, 22, 0.14);
+  font-size: 0.8rem;
+  line-height: 1.4;
   color: var(--ink-70);
   transform: translateY(18px);
   opacity: 0;
@@ -1193,22 +1264,27 @@ footer {
   visibility: visible;
   transition-delay: 0s;
 }
+.consent p {
+  margin: 0;
+  flex: 1;
+}
 .consent a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.consent .row {
+.consent .consent-row {
   display: flex;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 .consent button {
-  flex: 1;
-  min-height: 44px;
+  min-height: 36px;
+  padding: 0 12px;
   border-radius: var(--r-pill);
   cursor: pointer;
-  font-size: 0.88rem;
+  font-size: 0.78rem;
   font-weight: 500;
+  white-space: nowrap;
   transition: background var(--d-micro) var(--ease), color var(--d-micro) var(--ease), border-color var(--d-micro) var(--ease);
 }
 .consent .c-min {
@@ -1229,9 +1305,20 @@ footer {
   border-color: var(--accent-dk);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 560px) {
+  /* full-width strip at the very bottom, below the hero CTA */
   .consent {
-    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 76px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    border-radius: 14px 14px 0 0;
+    border-width: 1px 0 0;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) 14px;
+    font-size: 0.75rem;
+  }
+  body.consent-open .pillzone {
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 56px);
   }
 }
 

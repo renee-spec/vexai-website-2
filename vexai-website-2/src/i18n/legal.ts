@@ -492,7 +492,7 @@ export const privacy: Record<Lang, PrivacyDoc> = {
         body: [
           'Vexai verwerkt alleen de gegevens die je zelf aan ons geeft:',
           [
-            '**Boeking via de boekingstool (Cal.com)**: je naam, e-mailadres, de door jou gekozen datum en tijd, en wat je zelf verder invult.',
+            '**Terugbelformulier op de website**: je naam, telefoonnummer, e-mailadres en wat je zelf verder invult (bedrijf, beste belmoment, je vraag).',
             '**Contact per e-mail of WhatsApp**: je bericht en je contactgegevens (e-mailadres of telefoonnummer).',
           ],
         ],
@@ -508,7 +508,7 @@ export const privacy: Record<Lang, PrivacyDoc> = {
         body: [
           [
             '**Je bericht of aanvraag beantwoorden en een mogelijke samenwerking opvolgen.** Grondslag: stappen op jouw verzoek voorafgaand aan een overeenkomst (art. 6 lid 1 sub b AVG). Gaat het om zakelijk contact namens een bedrijf, dan is de grondslag ons gerechtvaardigd belang (sub f).',
-            '**Je boeking plannen en bevestigen** via Cal.com. Grondslag: uitvoering van jouw verzoek (sub b).',
+            '**Je terugbellen** naar aanleiding van het terugbelformulier. Grondslag: uitvoering van jouw verzoek (sub b).',
           ],
           'We nemen geen besluiten over jou die alleen op automatische verwerking berusten.',
         ],
@@ -518,17 +518,16 @@ export const privacy: Record<Lang, PrivacyDoc> = {
         body: [
           'We verkopen je gegevens niet. We schakelen deze partijen in:',
           [
-            '**Cal.com**: verwerking van boekingen voor gesprekken.',
             '**WhatsApp (Meta)**: alleen als je zelf kiest voor WhatsApp als contactkanaal.',
             '**Google Workspace**: e-mail en documenten.',
-            '**Netlify**: hosting van deze website.',
+            '**Netlify**: hosting van deze website en ontvangst van het terugbelformulier (Netlify Forms).',
           ],
         ],
       },
       {
         h: 'Doorgifte buiten de EER',
         body: [
-          'Cal.com, WhatsApp (Meta), Google en Netlify kunnen gegevens buiten de Europese Economische Ruimte verwerken, waaronder in de Verenigde Staten. Dat gebeurt op basis van het EU-VS Data Privacy Framework of de standaardcontractbepalingen van de Europese Commissie.',
+          'WhatsApp (Meta), Google en Netlify kunnen gegevens buiten de Europese Economische Ruimte verwerken, waaronder in de Verenigde Staten. Dat gebeurt op basis van het EU-VS Data Privacy Framework of de standaardcontractbepalingen van de Europese Commissie.',
         ],
       },
       {
@@ -566,7 +565,7 @@ export const privacy: Record<Lang, PrivacyDoc> = {
         body: [
           'Vexai only processes the data you give us yourself:',
           [
-            '**Booking via the booking tool (Cal.com)**: your name, email address, the date and time you choose, and anything you add yourself.',
+            '**Call-back form on the website**: your name, phone number, email address and anything you add yourself (company, best time to call, your question).',
             '**Contact by email or WhatsApp**: your message and your contact details (email address or phone number).',
           ],
         ],
@@ -582,7 +581,7 @@ export const privacy: Record<Lang, PrivacyDoc> = {
         body: [
           [
             '**Answering your message or request and following up on a possible collaboration.** Legal basis: steps at your request prior to an agreement (art. 6(1)(b) GDPR). If it concerns business contact on behalf of a company, the basis is our legitimate interest (f).',
-            '**Scheduling and confirming your booking** via Cal.com. Legal basis: performance of your request (b).',
+            '**Calling you back** following the call-back form. Legal basis: performance of your request (b).',
           ],
           'We do not make decisions about you based solely on automated processing.',
         ],
@@ -592,17 +591,16 @@ export const privacy: Record<Lang, PrivacyDoc> = {
         body: [
           'We do not sell your data. We engage these parties:',
           [
-            '**Cal.com**: processing bookings for calls.',
             '**WhatsApp (Meta)**: only if you choose WhatsApp as the contact channel yourself.',
             '**Google Workspace**: email and documents.',
-            '**Netlify**: hosting of this website.',
+            '**Netlify**: hosting of this website and receiving the call-back form (Netlify Forms).',
           ],
         ],
       },
       {
         h: 'Transfer outside the EEA',
         body: [
-          'Cal.com, WhatsApp (Meta), Google and Netlify may process data outside the European Economic Area, including in the United States. This takes place on the basis of the EU-US Data Privacy Framework or the standard contractual clauses of the European Commission.',
+          'WhatsApp (Meta), Google and Netlify may process data outside the European Economic Area, including in the United States. This takes place on the basis of the EU-US Data Privacy Framework or the standard contractual clauses of the European Commission.',
         ],
       },
       {

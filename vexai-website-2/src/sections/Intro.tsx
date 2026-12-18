@@ -19,7 +19,7 @@ export function StatementOne() {
 export function Problems() {
   const { t } = useLang()
   return (
-    <section id="insights" style={{ paddingTop: 0 }}>
+    <section style={{ paddingTop: 0 }}>
       <div className="wrap">
         <SplitChars as="h2" className="big" text={t.problems.h2} />
         <p className="lead-sub rv" style={{ maxWidth: '62ch' }}>

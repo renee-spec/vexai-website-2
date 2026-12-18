@@ -30,7 +30,7 @@ export function Founder() {
 export function Pillars() {
   const { t } = useLang()
   return (
-    <section style={{ paddingTop: 0 }}>
+    <section id="aanpak" style={{ paddingTop: 0 }}>
       <div className="wrap">
         <SplitChars as="h2" className="h2" text={t.pillars.h2} />
         <p className="lead-sub rv">{t.pillars.sub}</p>

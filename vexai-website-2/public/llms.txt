@@ -1,0 +1,36 @@
+# Vexai
+
+> Vexai helpt ondernemers in Nederland om werk dat steeds terugkomt over te laten aan AI. We beginnen niet met een standaard product, maar bij het probleem: met een AI-scan kijken we waar een bedrijf tijd verliest of vastloopt en maken we een concreet plan. Daarna bouwen we een AI agent of automatisering die dat werk overneemt, ingericht op het bedrijf van de klant.
+
+Vexai is opgericht door Renee de Ruijter en is gevestigd in Capelle aan den IJssel (KvK 99776952). We werken voor ondernemers, zzp'ers, het mkb en teams in heel Nederland.
+
+## Aanpak
+
+- AI-scan: we kijken mee in het bedrijf, zien waar tijd weglekt en waar AI echt waarde toevoegt, en maken een concreet plan.
+- AI agents en automatiseringen: op basis van het plan bouwen we een AI agent (Agent Studio) of automatisering die terugkerend werk overneemt, gekoppeld aan de eigen systemen van de klant. Wat we bouwen staat in bestanden die van de klant zijn, dus geen vastzitten aan één AI-leverancier.
+- Advies: we blijven adviseren en houden klanten op de hoogte van wat er nieuw is in AI.
+- Als aanvulling: 1:1 coaching, AI Kickstart (training) en team workshops.
+
+## Het CAST-systeem
+
+Het verschil tussen een losse chat en een AI die echt meedraait in een bedrijf zit in vier onderdelen:
+
+- Context: wat de agent weet over de ondernemer, het bedrijf, de klanten en de manier van werken.
+- Abilities: wat de agent kan en mag doen.
+- Software: de tools en systemen waaraan de agent gekoppeld is.
+- Timing: wanneer de agent automatisch aan het werk gaat, op vaste momenten of na een trigger.
+
+## Pagina's
+
+- [Home (Nederlands)](https://vexai.nl/): aanpak, aanbod, veelgestelde vragen en terugbelformulier
+- [Home (English)](https://vexai.nl/en): the same page in English
+- [Algemene voorwaarden](https://vexai.nl/voorwaarden)
+- [Privacyverklaring](https://vexai.nl/privacy)
+- [Terms and conditions (English)](https://vexai.nl/en/terms)
+- [Privacy statement (English)](https://vexai.nl/en/privacy)
+
+## Contact
+
+- E-mail: renee@vexai.nl
+- Telefoon en WhatsApp: +31 6 13264124
+- LinkedIn: https://www.linkedin.com/in/renee-de-ruijter-758788105/

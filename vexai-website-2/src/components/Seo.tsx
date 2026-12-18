@@ -1,13 +1,20 @@
-import { useEffect } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 import type { Lang } from '../i18n/translations'
 
-interface SeoOptions {
+export interface SeoOptions {
   lang: Lang
   title: string
   description: string
   canonical: string
   alternates: { nl: string; en: string; xDefault: string }
 }
+
+/**
+ * During prerendering (entry-server) a sink is provided: useSeo pushes the page's
+ * SEO data into it, so the static HTML gets the same title/meta/canonical as the app.
+ * In the browser there is no sink and the effect below updates <head> on navigation.
+ */
+export const SeoSink = createContext<SeoOptions[] | null>(null)
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
@@ -32,7 +39,10 @@ function upsertLink(rel: string, href: string, hreflang?: string) {
 }
 
 /** Sets html lang, title, meta/og description and canonical + hreflang links per route. */
-export function useSeo({ lang, title, description, canonical, alternates }: SeoOptions) {
+export function useSeo(opts: SeoOptions) {
+  const sink = useContext(SeoSink)
+  if (sink) sink.push(opts)
+  const { lang, title, description, canonical, alternates } = opts
   useEffect(() => {
     document.documentElement.lang = lang
     document.title = title

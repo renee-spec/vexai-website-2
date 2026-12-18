@@ -44,7 +44,7 @@ export default function Nav() {
         <nav className="nav-links" aria-label={t.nav.menu}>
           <a href="#aanbod">{t.nav.services}</a>
           <a href="#over-ons">{t.nav.about}</a>
-          <a href="#insights">{t.nav.insights}</a>
+          <a href="#aanpak">{t.nav.approach}</a>
         </nav>
         <div className="nav-right">
           <LangSwitch />
@@ -66,7 +66,7 @@ export default function Nav() {
       <div className={`nav-panel ${open ? 'open' : ''}`} aria-hidden={!open}>
         <a href="#aanbod" onClick={close}>{t.nav.services}</a>
         <a href="#over-ons" onClick={close}>{t.nav.about}</a>
-        <a href="#insights" onClick={close}>{t.nav.insights}</a>
+        <a href="#aanpak" onClick={close}>{t.nav.approach}</a>
         <a href="#contact" onClick={close} style={{ color: 'var(--accent)' }}>
           {t.nav.cta}
         </a>

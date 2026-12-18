@@ -1,0 +1,60 @@
+import { translations, type Lang } from '../i18n/translations'
+
+const SITE = 'https://vexai.nl'
+const SOCIALS = [
+  'https://www.instagram.com/reneederuijterr/',
+  'https://www.linkedin.com/in/renee-de-ruijter-758788105/',
+]
+
+/** Structured data for the homepage (NL or EN): Organization, Person and FAQPage. No prices, no reviews. */
+export function homeJsonLd(lang: Lang) {
+  const t = translations[lang]
+  const pageUrl = lang === 'en' ? `${SITE}/en` : `${SITE}/`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE}/#organization`,
+        name: 'Vexai',
+        url: `${SITE}/`,
+        logo: `${SITE}/icon-512.png`,
+        image: `${SITE}/img/og.jpg`,
+        email: 'renee@vexai.nl',
+        telephone: '+31613264124',
+        description:
+          lang === 'en'
+            ? 'Vexai first looks at where a business loses time with an AI scan, then builds AI agents and automations that take over that work.'
+            : 'Vexai kijkt met een AI-scan eerst waar een bedrijf tijd verliest en bouwt daarna AI agents en automatiseringen die dat werk overnemen.',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Capelle aan den IJssel',
+          addressCountry: 'NL',
+        },
+        areaServed: { '@type': 'Country', name: 'Nederland' },
+        founder: { '@id': `${SITE}/#renee` },
+        sameAs: SOCIALS,
+      },
+      {
+        '@type': 'Person',
+        '@id': `${SITE}/#renee`,
+        name: 'Renee de Ruijter',
+        jobTitle: lang === 'en' ? 'Founder of Vexai' : 'Oprichter van Vexai',
+        image: `${SITE}/img/founder.jpg`,
+        worksFor: { '@id': `${SITE}/#organization` },
+        sameAs: SOCIALS,
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        url: pageUrl,
+        inLanguage: lang,
+        mainEntity: t.faq.items.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  }
+}

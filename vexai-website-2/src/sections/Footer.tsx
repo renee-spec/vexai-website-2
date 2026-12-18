@@ -48,6 +48,7 @@ export function Footer({ onCookies }: { onCookies?: () => void }) {
         </nav>
       </div>
       <div className="foot-sub">
+        <p className="foot-legal">{t.footer.legal}</p>
         {onCookies ? <button onClick={onCookies}>{t.footer.cookies}</button> : null}
       </div>
     </footer>

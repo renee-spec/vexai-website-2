@@ -50,7 +50,9 @@ export default function SplitChars({
   let key = 0
   return (
     // @ts-expect-error dynamic tag
-    <Tag ref={ref} className={className} aria-label={text}>
+    <Tag ref={ref} className={className}>
+      {/* full heading as real text for crawlers and screen readers; the split letters are decoration */}
+      <span className="vh">{text}</span>
       {words.map((word, wi) => (
         <span key={wi} aria-hidden="true">
           <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>

@@ -12,14 +12,14 @@ const SITE = 'https://vexai.nl'
 
 const homeSeo: Record<Lang, { title: string; description: string }> = {
   nl: {
-    title: 'Vexai | AI-adviesbureau voor ondernemers en bedrijven in Rotterdam',
+    title: 'Vexai | AI agents en automatisering voor ondernemers',
     description:
-      'Vexai helpt ondernemers en bedrijven met AI, in hun eigen werk. Persoonlijk advies, een plan op maat en de bouw erachter.',
+      'Met een AI-scan kijken we eerst waar je als ondernemer tijd verliest of vastloopt. Daarna bouwen we een AI agent of automatisering die dat werk overneemt.',
   },
   en: {
-    title: 'Vexai | AI consultancy for entrepreneurs and businesses in Rotterdam',
+    title: 'Vexai | AI agents and automation for business owners',
     description:
-      'Vexai helps entrepreneurs and businesses with AI, inside their own work. Personal advice, a tailored plan and the build behind it.',
+      'With an AI scan we first look at where your business loses time or gets stuck. Then we build an AI agent or automation that takes that work off your hands.',
   },
 }
 
