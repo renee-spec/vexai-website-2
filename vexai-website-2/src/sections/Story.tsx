@@ -10,7 +10,7 @@ export function Founder() {
       <div className="wrap teaser">
         <figure className="rv">
           <div className="frame">
-            <img src="/img/founder.jpg" alt={t.founder.alt} loading="lazy" />
+            <img src="/img/founder.webp" alt={t.founder.alt} loading="lazy" />
           </div>
         </figure>
         <div className="copy">

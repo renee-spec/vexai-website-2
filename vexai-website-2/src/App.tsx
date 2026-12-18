@@ -13,14 +13,14 @@ import { homeJsonLd } from './seo/jsonld'
 
 const homeSeo: Record<Lang, { title: string; description: string }> = {
   nl: {
-    title: 'Vexai | AI agents en automatisering voor ondernemers',
+    title: 'Vexai | AI-scan, AI agents, automatisering en AI consultancy',
     description:
-      'Met een AI-scan kijken we eerst waar je als ondernemer tijd verliest of vastloopt. Daarna bouwen we een AI agent of automatisering die dat werk overneemt.',
+      'Vexai helpt bedrijven in Nederland en wereldwijd met een AI-scan, AI agents, AI automatiseringen en AI consultancy en workshops. Helder geprijsd en direct toepasbaar.',
   },
   en: {
-    title: 'Vexai | AI agents and automation for business owners',
+    title: 'Vexai | AI scan, AI agents, automation and AI consultancy',
     description:
-      'With an AI scan we first look at where your business loses time or gets stuck. Then we build an AI agent or automation that takes that work off your hands.',
+      'Vexai helps businesses in the Netherlands and worldwide with an AI scan, AI agents, AI automations and AI consultancy and workshops. Clear pricing, directly usable.',
   },
 }
 

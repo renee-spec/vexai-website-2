@@ -100,7 +100,7 @@ export function Hero() {
   const { t } = useLang()
   return (
     <section className="hero" id="top" style={{ padding: 0 }}>
-      <img className="bg" src="/img/atmos.jpg" alt="" fetchPriority="high" />
+      <img className="bg" src="/img/atmos.webp" alt="" fetchPriority="high" />
       <div className="hero-in">
         <h1>{t.hero.h1}</h1>
         <p className="lead">{t.hero.lead}</p>

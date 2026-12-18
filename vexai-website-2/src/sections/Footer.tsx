@@ -27,6 +27,7 @@ export function Footer({ onCookies }: { onCookies?: () => void }) {
         <div className="foot-company">
           <strong>Vexai</strong>
           <span>{t.footer.place}</span>
+          <span>{t.footer.area}</span>
           <span>
             {t.footer.kvk} · {t.footer.vat}
           </span>

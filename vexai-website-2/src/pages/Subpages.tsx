@@ -72,7 +72,7 @@ function PageHero({
   const swell = useSwell<HTMLAnchorElement>()
   return (
     <section className="hero page-hero" style={{ padding: 0 }}>
-      <img className="bg" src="/img/atmos.jpg" alt="" />
+      <img className="bg" src="/img/atmos.webp" alt="" />
       <div className="hero-in">
         <nav className="crumbs" aria-label={t.page.crumbs}>
           <ol>
@@ -255,7 +255,7 @@ export function AboutPage() {
           </div>
           <figure className="rv" style={{ ['--rvd' as string]: '120ms' }}>
             <div className="frame">
-              <img src="/img/founder.jpg" alt={a.alt} loading="lazy" />
+              <img src="/img/founder.webp" alt={a.alt} loading="lazy" />
             </div>
             <figcaption>{a.caption}</figcaption>
           </figure>

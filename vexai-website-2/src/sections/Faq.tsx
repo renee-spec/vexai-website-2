@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import SplitChars from '../components/SplitChars'
+import { Link } from 'react-router'
 import { useLang } from '../i18n'
+import { path, type PageKey } from '../routes'
 
 /**
  * The scroll-reveal (.rv) uses an IntersectionObserver that adds `.on`
@@ -11,7 +13,7 @@ import { useLang } from '../i18n'
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(null)
   const [revealed, setRevealed] = useState<Set<number>>(new Set())
-  const { t } = useLang()
+  const { t, lang } = useLang()
 
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>('.faq-item'))
@@ -59,6 +61,16 @@ export default function Faq() {
                 <div className="faq-a" id={`faq-a-${i}`} role="region">
                   <div>
                     <p>{f.a}</p>
+                    {'links' in f && f.links ? (
+                      <p className="faq-links">
+                        {f.links.map((l, j) => (
+                          <span key={l.page}>
+                            {j > 0 ? ' · ' : null}
+                            <Link to={path(l.page as PageKey, lang)}>{l.label}</Link>
+                          </span>
+                        ))}
+                      </p>
+                    ) : null}
                   </div>
                 </div>
               </div>

@@ -1,1 +1,6 @@
+# Old pages
+/telefoon-ai     /ai-agents  301!
+/telefoon-ai/    /ai-agents  301!
+/telefoon-ai/*   /ai-agents  301!
+
 # The page rewrites and the 404 rule are appended at build time by scripts/prerender.mjs

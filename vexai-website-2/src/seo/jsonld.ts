@@ -1,6 +1,6 @@
 import { translations, type Lang } from '../i18n/translations'
 import { services } from '../i18n/pages'
-import { PAGES, type ServiceKey } from '../routes'
+import { PAGES, SERVICE_KEYS, type ServiceKey } from '../routes'
 
 const SITE = 'https://vexai.nl'
 const SOCIALS = [
@@ -8,15 +8,31 @@ const SOCIALS = [
   'https://www.linkedin.com/in/renee-de-ruijter-758788105/',
 ]
 
-/** Structured data for the homepage (NL or EN): Organization, Person and FAQPage. No prices, no reviews. */
+/**
+ * Structured data for the homepage (NL or EN): WebSite, Organization + ProfessionalService (with the four
+ * services as an offer catalog), Person and FAQPage. No reviews.
+ */
 export function homeJsonLd(lang: Lang) {
   const t = translations[lang]
   const pageUrl = lang === 'en' ? `${SITE}/en` : `${SITE}/`
+  const svc = services[lang]
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Organization',
+        '@type': 'WebSite',
+        '@id': `${SITE}/#website`,
+        name: 'Vexai',
+        url: `${SITE}/`,
+        inLanguage: ['nl', 'en'],
+        description:
+          lang === 'en'
+            ? 'Vexai helps businesses in the Netherlands and worldwide with an AI scan, AI agents, AI automations and AI consultancy and workshops.'
+            : 'Vexai helpt bedrijven in Nederland en wereldwijd met een AI-scan, AI agents, AI automatiseringen en AI consultancy en workshops.',
+        publisher: { '@id': `${SITE}/#organization` },
+      },
+      {
+        '@type': ['Organization', 'ProfessionalService'],
         '@id': `${SITE}/#organization`,
         name: 'Vexai',
         url: `${SITE}/`,
@@ -26,14 +42,39 @@ export function homeJsonLd(lang: Lang) {
         telephone: '+31613264124',
         description:
           lang === 'en'
-            ? 'Vexai first looks at where a business loses time with an AI scan, then builds AI agents and automations that take over that work.'
-            : 'Vexai kijkt met een AI-scan eerst waar een bedrijf tijd verliest en bouwt daarna AI agents en automatiseringen die dat werk overnemen.',
+            ? 'Vexai helps businesses in the Netherlands and worldwide with four services: an AI scan, AI agents, AI automations and AI consultancy and workshops. An AI scan first shows where a business loses time, then Vexai builds what takes that work over.'
+            : 'Vexai helpt bedrijven in Nederland en wereldwijd met vier diensten: een AI-scan, AI agents, AI automatiseringen en AI consultancy en workshops. Met een AI-scan kijken we eerst waar een bedrijf tijd verliest, daarna bouwt Vexai wat dat werk overneemt.',
+        knowsAbout: ['AI agents', 'AI automation', 'AI consultancy', 'AI workshops'],
+        priceRange: '€150 - €3.000',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Capelle aan den IJssel',
           addressCountry: 'NL',
         },
-        areaServed: { '@type': 'Country', name: 'Nederland' },
+        areaServed: [
+          { '@type': 'Country', name: 'Nederland' },
+          { '@type': 'Place', name: lang === 'en' ? 'Worldwide' : 'Wereldwijd' },
+        ],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: lang === 'en' ? 'Vexai services' : 'Diensten van Vexai',
+          itemListElement: SERVICE_KEYS.map((key) => ({
+            '@type': 'Offer',
+            url: SITE + PAGES[key][lang],
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: svc[key].fromPrice,
+              priceCurrency: 'EUR',
+              valueAddedTaxIncluded: false,
+            },
+            itemOffered: {
+              '@type': 'Service',
+              '@id': `${SITE}${PAGES[key][lang]}#service`,
+              name: svc[key].name,
+              url: SITE + PAGES[key][lang],
+            },
+          })),
+        },
         founder: { '@id': `${SITE}/#renee` },
         sameAs: SOCIALS,
       },
@@ -42,7 +83,7 @@ export function homeJsonLd(lang: Lang) {
         '@id': `${SITE}/#renee`,
         name: 'Renee de Ruijter',
         jobTitle: lang === 'en' ? 'Founder of Vexai' : 'Oprichter van Vexai',
-        image: `${SITE}/img/founder.jpg`,
+        image: `${SITE}/img/founder.webp`,
         worksFor: { '@id': `${SITE}/#organization` },
         sameAs: SOCIALS,
       },

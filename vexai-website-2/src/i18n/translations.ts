@@ -158,7 +158,13 @@ const nl = {
       },
       {
         q: 'Wat kost het?',
-        a: 'Op elke dienstpagina zie je wat het kost. Wat het voor jou precies wordt, hangt af van wat er uit de kennismaking of de AI-scan komt. Dat bespreken we open en duidelijk voordat we starten. De kennismaking zelf is gratis.',
+        a: 'Alle prijzen zijn exclusief btw. Een AI-scan kost €500. Een AI agent kost €1.500 (Solo) of €3.000 (Business). AI automatiseringen beginnen bij €750. AI consultancy kost €150 per uur of een vaste projectprijs op maat, en workshops beginnen bij €650. Wat het voor jou precies wordt, bespreken we open voordat we starten. De kennismaking zelf is gratis.',
+        links: [
+          { label: 'AI-scan', page: 'aiScan' },
+          { label: 'AI agents', page: 'aiAgents' },
+          { label: 'AI automatiseringen', page: 'aiAutomations' },
+          { label: 'AI consultancy', page: 'aiConsultancy' },
+        ],
       },
       {
         q: 'Bouwen jullie het voor me, of leer ik het zelf?',
@@ -190,6 +196,7 @@ const nl = {
   footer: {
     built: 'vexai.nl, gebouwd in Rotterdam',
     place: 'Capelle aan den IJssel',
+    area: 'Actief in heel Nederland en wereldwijd',
     kvk: 'KvK: 99776952',
     vat: 'BTW: NL005409942B36',
     blog: 'Blog',
@@ -386,7 +393,13 @@ const en: Translations = {
       },
       {
         q: 'What does it cost?',
-        a: 'Every service page shows what it costs. What it comes to for you depends on what comes out of the intro call or the AI scan. We discuss that openly and clearly before we start. The intro call itself is free.',
+        a: 'All prices exclude VAT. An AI scan costs €500. An AI agent costs €1,500 (Solo) or €3,000 (Business). AI automations start at €750. AI consultancy costs €150 per hour or a fixed project price, and workshops start at €650. We discuss openly what it comes to for you before we start. The intro call itself is free.',
+        links: [
+          { label: 'AI scan', page: 'aiScan' },
+          { label: 'AI agents', page: 'aiAgents' },
+          { label: 'AI automations', page: 'aiAutomations' },
+          { label: 'AI consultancy', page: 'aiConsultancy' },
+        ],
       },
       {
         q: 'Do you build it for me, or do I learn it myself?',
@@ -418,6 +431,7 @@ const en: Translations = {
   footer: {
     built: 'vexai.nl, built in Rotterdam',
     place: 'Capelle aan den IJssel',
+    area: 'Working across the Netherlands and worldwide',
     kvk: 'Chamber of Commerce (KvK): 99776952',
     vat: 'VAT: NL005409942B36',
     blog: 'Blog',

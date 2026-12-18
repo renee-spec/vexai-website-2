@@ -44,7 +44,7 @@ export default function Contact() {
             <h2>{c.h2}</h2>
             <p>{c.sub}</p>
             <div className="callback-person">
-              <img src="/img/founder.jpg" alt={c.alt} loading="lazy" width="64" height="64" />
+              <img src="/img/founder.webp" alt={c.alt} loading="lazy" width="64" height="64" />
               <div>
                 <strong>{c.person}</strong>
                 <span>{c.hours}</span>
