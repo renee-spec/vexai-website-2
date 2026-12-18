@@ -38,7 +38,7 @@ export const terms: Record<Lang, TermsDoc> = {
           '**1.5 Diensten**: de door Vexai te leveren prestaties, waaronder maar niet beperkt tot: (a) advies en consultancy inzake kunstmatige intelligentie, (b) het opstellen van een plan op maat voor de inzet van AI, (c) ontwerp en bouw van AI-agents, automatiseringen en AI-workflows, (d) AI-coaching en trainingen, (e) onderhoud en ondersteuning.',
           "**1.6 AI-systeem**: een door Vexai ontwikkeld, geconfigureerd of ingezet systeem dat gebruikmaakt van kunstmatige intelligentie, waaronder large language models (LLM's).",
           '**1.7 Output**: alle resultaten, teksten, analyses, beslissingen of aanbevelingen die door een AI-systeem worden gegenereerd in het kader van de Overeenkomst.',
-          '**1.8 Sub-verwerker**: een door Vexai ingeschakelde derde partij die persoonsgegevens verwerkt ten behoeve van de Diensten, zoals aanbieders van AI-modellen en hostingproviders. [TO CONFIRM: welke leveranciers Vexai precies inschakelt]',
+          '**1.8 Sub-verwerker**: een door Vexai ingeschakelde derde partij die persoonsgegevens verwerkt ten behoeve van de Diensten, zoals AI-leveranciers (Anthropic (Claude), OpenAI en Google) en partijen voor hosting en infrastructuur (Netlify voor de website en Google Workspace voor e-mail en documenten). Op verzoek verstrekt Vexai een actueel overzicht van sub-verwerkers of een verwerkersovereenkomst.',
           '**1.9 Background IP**: intellectuele eigendomsrechten en methodologie van Vexai die vóór aanvang van de Overeenkomst bestonden of onafhankelijk van de Overeenkomst door Vexai zijn ontwikkeld.',
           '**1.10 Foreground IP**: intellectuele eigendomsrechten op werken die Vexai in het kader van de Overeenkomst tot stand brengt, waaronder custom agent-configuraties, prompts, workflows en eventuele code.',
           '**1.11 Klantdata**: alle gegevens die door Opdrachtgever worden aangeleverd of tijdens het gebruik van Diensten door of namens Opdrachtgever worden gegenereerd.',
@@ -102,10 +102,10 @@ export const terms: Record<Lang, TermsDoc> = {
         h: 'Artikel 7. Facturering en betaling',
         body: [
           '7.1 De set-up fee wordt gefactureerd zodra de Overeenkomst tot stand komt en moet onmiddellijk zijn voldaan. Vexai start pas met de bouw nadat de set-up fee is betaald.',
-          '7.2 De maandelijkse vergoeding wordt maandelijks gefactureerd. Betaling vindt plaats binnen [TO CONFIRM: betaaltermijn maandfactuur, bijvoorbeeld 14 dagen] na factuurdatum, tenzij anders overeengekomen.',
+          '7.2 Doorlopende en maandelijkse vergoedingen worden vooraf betaald, vóór aanvang van de betreffende maand. Voor overige eenmalige facturen geldt een betalingstermijn van 14 dagen na factuurdatum, tenzij anders overeengekomen.',
           '7.3 Bezwaren tegen een factuur schorten de betalingsverplichting niet op.',
           '7.4 Bij niet-tijdige betaling is Opdrachtgever zonder nadere ingebrekestelling de wettelijke handelsrente (art. 6:119a BW) verschuldigd vanaf de vervaldatum.',
-          '7.5 Bij uitblijven van tijdige betaling stuurt Vexai een betalingsherinnering. Wordt de factuur niet binnen 30 dagen na die herinnering voldaan, dan is Vexai gerechtigd administratie- en aanmaningskosten in rekening te brengen. [TO CONFIRM: bedrag, bijvoorbeeld €50 per maand] Alle verdere kosten van invordering, waaronder de inschakeling van een incassobureau en gerechtelijke kosten, komen voor rekening van Opdrachtgever, met als minimum de buitengerechtelijke incassokosten conform de Wet Incassokosten (WIK).',
+          '7.5 Bij uitblijven van tijdige betaling stuurt Vexai een betalingsherinnering. Wordt de factuur niet binnen 30 dagen na die herinnering voldaan, dan kan Vexai naast de wettelijke handelsrente redelijke buitengerechtelijke incassokosten in rekening brengen. Alle verdere kosten van invordering, waaronder de inschakeling van een incassobureau en gerechtelijke kosten, komen voor rekening van Opdrachtgever, met als minimum de buitengerechtelijke incassokosten conform de Wet Incassokosten (WIK).',
           '7.6 Vexai is gerechtigd haar werkzaamheden op te schorten zolang Opdrachtgever niet aan zijn betalingsverplichtingen heeft voldaan, onverminderd het recht op schadevergoeding.',
           '7.7 Vexai kan van Opdrachtgever vooruitbetaling of zekerheid verlangen, waarvan de omvang en termijn in redelijke verhouding staan tot het uitstaande bedrag.',
         ],
@@ -126,11 +126,11 @@ export const terms: Record<Lang, TermsDoc> = {
       {
         h: 'Artikel 9. Gebruik van AI en modelleveranciers',
         body: [
-          '9.1 Vexai maakt voor de Diensten gebruik van AI-systemen, waaronder large language models van derden. Welke leveranciers worden ingeschakeld, wordt per opdracht vastgelegd. [TO CONFIRM: welke AI-providers Vexai standaard gebruikt]',
+          '9.1 Vexai maakt voor de Diensten gebruik van AI-systemen, waaronder large language models van derden. Standaard zijn dat Anthropic (Claude), OpenAI en Google. Vexai mag de onderliggende AI-leverancier wijzigen, mits de functionaliteit vergelijkbaar blijft.',
           '**9.2 Hallucinatiewaarschuwing**: Opdrachtgever is zich ervan bewust dat AI-systemen probabilistische output genereren die onjuist, onvolledig, misleidend of verzonnen kan zijn. De AI-Diensten van Vexai zijn ontworpen als hulpmiddel; Opdrachtgever moet vóór gebruik van Output voor materiële beslissingen, externe communicatie of publicatie **menselijke verificatie** toepassen.',
           '**9.3 Toezicht op hoog-impact gebruik**: voor gebruik waarbij Output direct leidt tot juridische, financiële, medische of personele beslissingen, of waar externe publicatie plaatsvindt, draagt Opdrachtgever zorg voor menselijk toezicht met een gedocumenteerde verificatieprocedure.',
           '**9.4 Transparantie**: indien Opdrachtgever AI-gegenereerde content extern publiceert (bijvoorbeeld op haar website, in klantcommunicatie of publieke uitingen), is Opdrachtgever verantwoordelijk voor transparantieverplichtingen onder artikel 50 EU AI Act (Verordening 2024/1689), waaronder kenmerking van AI-gegenereerde content.',
-          '**9.5 Dataverwerking**: via welke AI-providers Klantdata worden verwerkt en onder welke voorwaarden (waaronder data-retentie), wordt per opdracht met Opdrachtgever afgestemd. [TO CONFIRM: standaardafspraken over retentie en locatie van verwerking]',
+          '**9.5 Dataverwerking**: Klantdata worden uitsluitend gebruikt voor de uitvoering van de opdracht en niet voor het trainen van publieke AI-modellen. Verwerking vindt plaats binnen de EU of bij leveranciers met passende AVG-waarborgen, zoals het EU-VS Data Privacy Framework of de standaardcontractbepalingen (Standard Contractual Clauses).',
           '**9.6 Modelversies en updates**: Vexai mag onderliggende modelversies bijwerken mits functioneel gelijkwaardig. Bij een materiële gedragswijziging informeert Vexai Opdrachtgever ten minste 30 dagen van tevoren.',
           '**9.7 Misbruik**: Opdrachtgever zal geen kwaadwillige inputs, prompt injection pogingen of andere aanvalstechnieken op de AI-systemen uitvoeren. Schade door dergelijk misbruik komt voor rekening van Opdrachtgever.',
         ],
@@ -165,7 +165,7 @@ export const terms: Record<Lang, TermsDoc> = {
         h: 'Artikel 12. Aansprakelijkheid',
         body: [
           '12.1 Vexai is uitsluitend aansprakelijk voor directe schade die het rechtstreeks en uitsluitend gevolg is van een toerekenbare tekortkoming van Vexai.',
-          '12.2 De totale aansprakelijkheid van Vexai per gebeurtenis of samenhangende reeks gebeurtenissen is beperkt tot het bedrag van de door Opdrachtgever aan Vexai betaalde vergoedingen, met een maximum van [TO CONFIRM: maximumbedrag, bijvoorbeeld €25.000].',
+          '12.2 De totale aansprakelijkheid van Vexai per gebeurtenis of samenhangende reeks gebeurtenissen is beperkt tot het bedrag dat Opdrachtgever in de 12 maanden voorafgaand aan de gebeurtenis aan Vexai heeft betaald voor de betreffende opdracht, exclusief btw en exclusief kosten van derden.',
           '**12.3 Uitgesloten is aansprakelijkheid** voor:',
           [
             '(a) indirecte schade, waaronder begrepen gevolgschade, gederfde winst, gemiste besparingen, schade door bedrijfsstagnatie of reputatieschade;',
@@ -227,7 +227,7 @@ export const terms: Record<Lang, TermsDoc> = {
         h: 'Artikel 17. Toepasselijk recht en forum',
         body: [
           '17.1 Op alle overeenkomsten tussen Partijen is uitsluitend **Nederlands recht** van toepassing.',
-          '17.2 Geschillen worden bij uitsluiting voorgelegd aan de bevoegde rechter te **Rotterdam**, tenzij Partijen uitdrukkelijk kiezen voor arbitrage of mediation. [TO CONFIRM: gewenste forumkeuze]',
+          '17.2 Geschillen worden bij uitsluiting voorgelegd aan de bevoegde rechter in het arrondissement **Rotterdam**.',
           '17.3 Alvorens een geschil aan de rechter voor te leggen, zullen Partijen trachten het geschil in der minne op te lossen. Een daartoe strekkend schriftelijk verzoek tot overleg moet binnen 30 dagen worden beantwoord.',
           '17.4 Deze algemene voorwaarden zijn beschikbaar in een Nederlandse en een Engelse taalversie. Bij tegenstrijdigheid of verschil in uitleg tussen beide versies prevaleert de Nederlandse tekst.',
         ],
@@ -264,7 +264,7 @@ export const terms: Record<Lang, TermsDoc> = {
           '**1.5 Services**: the performances to be delivered by Vexai, including but not limited to: (a) advice and consultancy regarding artificial intelligence, (b) drawing up a tailored plan for the use of AI, (c) design and build of AI agents, automations and AI workflows, (d) AI coaching and training, (e) maintenance and support.',
           '**1.6 AI system**: a system developed, configured or deployed by Vexai that makes use of artificial intelligence, including large language models (LLMs).',
           '**1.7 Output**: all results, texts, analyses, decisions or recommendations generated by an AI system in the context of the Agreement.',
-          '**1.8 Sub-processor**: a third party engaged by Vexai that processes personal data for the purposes of the Services, such as providers of AI models and hosting providers. [TO CONFIRM: which suppliers Vexai engages exactly]',
+          '**1.8 Sub-processor**: a third party engaged by Vexai that processes personal data for the purposes of the Services, such as AI providers (Anthropic (Claude), OpenAI and Google) and hosting and infrastructure parties (Netlify for the website and Google Workspace for email and documents). On request, Vexai provides a current overview of sub-processors or a data processing agreement.',
           '**1.9 Background IP**: intellectual property rights and methodology of Vexai that existed prior to the commencement of the Agreement or that were developed by Vexai independently of the Agreement.',
           '**1.10 Foreground IP**: intellectual property rights in works that Vexai creates in the context of the Agreement, including custom agent configurations, prompts, workflows and any code.',
           '**1.11 Client Data**: all data supplied by the Client or generated by or on behalf of the Client during the use of the Services.',
@@ -328,10 +328,10 @@ export const terms: Record<Lang, TermsDoc> = {
         h: 'Article 7. Invoicing and payment',
         body: [
           '7.1 The set-up fee is invoiced as soon as the Agreement is formed and is due immediately. Vexai only starts the build once the set-up fee has been paid.',
-          '7.2 The monthly fee is invoiced monthly. Payment is due within [TO CONFIRM: payment term for the monthly invoice, for example 14 days] of the invoice date, unless agreed otherwise.',
+          '7.2 Recurring and monthly fees are paid in advance, before the start of the month concerned. Other one-off invoices have a payment term of 14 days from the invoice date, unless agreed otherwise.',
           '7.3 Objections to an invoice do not suspend the payment obligation.',
           '7.4 In the event of late payment, the Client owes the statutory commercial interest (Article 6:119a of the Dutch Civil Code) from the due date, without any further notice of default.',
-          '7.5 If timely payment is not made, Vexai sends a payment reminder. If the invoice is not paid within 30 days of that reminder, Vexai is entitled to charge administrative and reminder costs. [TO CONFIRM: amount, for example EUR 50 per month] All further collection costs, including the engagement of a collection agency and legal costs, are for the account of the Client, with the statutory extrajudicial collection costs (Wet Incassokosten, WIK) as a minimum.',
+          '7.5 If timely payment is not made, Vexai sends a payment reminder. If the invoice is not paid within 30 days of that reminder, Vexai may charge reasonable extrajudicial collection costs in addition to the statutory commercial interest. All further collection costs, including the engagement of a collection agency and legal costs, are for the account of the Client, with the statutory extrajudicial collection costs (Wet Incassokosten, WIK) as a minimum.',
           '7.6 Vexai is entitled to suspend its work for as long as the Client has not fulfilled its payment obligations, without prejudice to its right to compensation for damages.',
           '7.7 Vexai may require advance payment or security from the Client, the scope and term of which shall be in reasonable proportion to the outstanding amount.',
         ],
@@ -352,11 +352,11 @@ export const terms: Record<Lang, TermsDoc> = {
       {
         h: 'Article 9. Use of AI and model providers',
         body: [
-          '9.1 For the Services, Vexai makes use of AI systems, including third-party large language models. Which providers are engaged is recorded per assignment. [TO CONFIRM: which AI providers Vexai uses by default]',
+          '9.1 For the Services, Vexai makes use of AI systems, including third-party large language models. By default these are Anthropic (Claude), OpenAI and Google. Vexai may change the underlying AI provider, provided the functionality remains comparable.',
           '**9.2 Hallucination warning**: the Client is aware that AI systems generate probabilistic output that may be incorrect, incomplete, misleading or fabricated. Vexai\u2019s AI Services are designed as advisory tools; before using Output for material decisions, external communication or publication, the Client must apply **human verification**.',
           '**9.3 Oversight of high-impact use**: for use where Output directly leads to legal, financial, medical or personnel decisions, or where external publication takes place, the Client shall ensure human oversight with a documented verification procedure.',
           '**9.4 Transparency**: if the Client publishes AI-generated content externally (for example on its website, in client communications or public statements), the Client is responsible for the transparency obligations under Article 50 of the EU AI Act (Regulation 2024/1689), including the marking of AI-generated content.',
-          '**9.5 Data processing**: through which AI providers Client Data is processed and under which conditions (including data retention) is agreed with the Client per assignment. [TO CONFIRM: standard arrangements on retention and processing location]',
+          '**9.5 Data processing**: Client Data is used only to carry out the assignment and is not used to train public AI models. Processing takes place within the EU or with providers that offer appropriate GDPR safeguards, such as the EU-US Data Privacy Framework or Standard Contractual Clauses.',
           '**9.6 Model versions and updates**: Vexai may update the underlying model versions provided they are functionally equivalent. In the event of a material change in behaviour, Vexai informs the Client at least 30 days in advance.',
           '**9.7 Misuse**: the Client shall not carry out any malicious inputs, prompt injection attempts or other attack techniques against the AI systems. Damage resulting from such misuse is for the account of the Client.',
         ],
@@ -391,7 +391,7 @@ export const terms: Record<Lang, TermsDoc> = {
         h: 'Article 12. Liability',
         body: [
           '12.1 Vexai is liable only for direct damage that is the direct and exclusive result of an attributable failure by Vexai.',
-          '12.2 Vexai\u2019s total liability per event or connected series of events is limited to the amount of the fees paid by the Client to Vexai, with a maximum of [TO CONFIRM: maximum amount, for example EUR 25,000].',
+          '12.2 Vexai\u2019s total liability per event or connected series of events is limited to the amount the Client paid to Vexai for the assignment concerned in the 12 months preceding the event, excluding VAT and excluding third-party costs.',
           '**12.3 Liability is excluded** for:',
           [
             '(a) indirect damage, including consequential damage, lost profit, missed savings, damage due to business interruption or reputational damage;',
@@ -453,7 +453,7 @@ export const terms: Record<Lang, TermsDoc> = {
         h: 'Article 17. Governing law and forum',
         body: [
           '17.1 All agreements between the Parties are governed exclusively by **Dutch law**.',
-          '17.2 Disputes are submitted exclusively to the competent court in **Rotterdam**, unless the Parties expressly opt for arbitration or mediation. [TO CONFIRM: preferred choice of forum]',
+          '17.2 Disputes are submitted exclusively to the competent court in the district of **Rotterdam**.',
           '17.3 Before submitting a dispute to the court, the Parties shall attempt to resolve the dispute amicably. A written request to that effect must be answered within 30 days.',
           '17.4 These general terms and conditions are available in a Dutch and an English language version. In case of any discrepancy between the Dutch and English versions, the Dutch text prevails.',
         ],
@@ -520,21 +520,21 @@ export const privacy: Record<Lang, PrivacyDoc> = {
           [
             '**Cal.com**: verwerking van boekingen voor gesprekken.',
             '**WhatsApp (Meta)**: alleen als je zelf kiest voor WhatsApp als contactkanaal.',
-            '**Google**: onze e-mailprovider.',
-            '**Websitehosting**: voor het bereikbaar houden van de site. [TO CONFIRM: welke hostingpartij]',
+            '**Google Workspace**: e-mail en documenten.',
+            '**Netlify**: hosting van deze website.',
           ],
         ],
       },
       {
         h: 'Doorgifte buiten de EER',
         body: [
-          'Cal.com en WhatsApp (Meta) kunnen gegevens buiten de Europese Economische Ruimte verwerken, waaronder in de Verenigde Staten. Dat gebeurt op basis van het EU-VS Data Privacy Framework of de standaardcontractbepalingen van de Europese Commissie.',
+          'Cal.com, WhatsApp (Meta), Google en Netlify kunnen gegevens buiten de Europese Economische Ruimte verwerken, waaronder in de Verenigde Staten. Dat gebeurt op basis van het EU-VS Data Privacy Framework of de standaardcontractbepalingen van de Europese Commissie.',
         ],
       },
       {
         h: 'Hoe lang we gegevens bewaren',
         body: [
-          'We bewaren je gegevens niet langer dan nodig voor het doel waarvoor je ze gaf. Correspondentie en aanvragen bewaren we tot [TO CONFIRM: bewaartermijn, bijvoorbeeld 2 jaar] na het laatste contact. Facturen en de administratie bewaren we 7 jaar, omdat de wet dat verplicht.',
+          'We bewaren je gegevens niet langer dan nodig voor het doel waarvoor je ze gaf. Correspondentie en aanvragen bewaren we maximaal 2 jaar na het laatste contact. Facturen en de administratie bewaren we 7 jaar, omdat de wet dat verplicht.',
         ],
       },
       {
@@ -594,21 +594,21 @@ export const privacy: Record<Lang, PrivacyDoc> = {
           [
             '**Cal.com**: processing bookings for calls.',
             '**WhatsApp (Meta)**: only if you choose WhatsApp as the contact channel yourself.',
-            '**Google**: our email provider.',
-            '**Website hosting**: to keep the site available. [TO CONFIRM: which hosting party]',
+            '**Google Workspace**: email and documents.',
+            '**Netlify**: hosting of this website.',
           ],
         ],
       },
       {
         h: 'Transfer outside the EEA',
         body: [
-          'Cal.com and WhatsApp (Meta) may process data outside the European Economic Area, including in the United States. This takes place on the basis of the EU-US Data Privacy Framework or the standard contractual clauses of the European Commission.',
+          'Cal.com, WhatsApp (Meta), Google and Netlify may process data outside the European Economic Area, including in the United States. This takes place on the basis of the EU-US Data Privacy Framework or the standard contractual clauses of the European Commission.',
         ],
       },
       {
         h: 'How long we keep data',
         body: [
-          'We do not keep your data longer than necessary for the purpose for which you gave it. We keep correspondence and requests until [TO CONFIRM: retention period, for example 2 years] after the last contact. We keep invoices and the administration for 7 years, because the law requires it.',
+          'We do not keep your data longer than necessary for the purpose for which you gave it. We keep correspondence and requests for no more than 2 years after the last contact. We keep invoices and the administration for 7 years, because the law requires it.',
         ],
       },
       {
