@@ -1,1 +1,13 @@
-/*  /index.html  200
+# Old pages
+/telefoon-ai     https://vexai.nl/  301!
+/telefoon-ai/    https://vexai.nl/  301!
+
+# Known SPA routes (served by index.html with HTTP 200)
+/en              /index.html  200
+/voorwaarden     /index.html  200
+/privacy         /index.html  200
+/en/terms        /index.html  200
+/en/privacy      /index.html  200
+
+# Everything else: the app renders its 404 page, served with a real HTTP 404
+/*               /index.html  404

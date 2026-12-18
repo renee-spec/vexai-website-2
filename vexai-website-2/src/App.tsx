@@ -8,7 +8,7 @@ import { LangProvider } from './i18n'
 import { useSeo } from './components/Seo'
 import type { Lang } from './i18n/translations'
 
-const SITE = 'https://www.vexai.nl'
+const SITE = 'https://vexai.nl'
 
 const homeSeo: Record<Lang, { title: string; description: string }> = {
   nl: {

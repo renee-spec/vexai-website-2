@@ -14,11 +14,11 @@ export default function Privacy() {
     description: isEn
       ? 'How Vexai handles personal data on vexai.nl.'
       : 'Hoe Vexai omgaat met persoonsgegevens op vexai.nl.',
-    canonical: isEn ? 'https://www.vexai.nl/en/privacy' : 'https://www.vexai.nl/privacy',
+    canonical: isEn ? 'https://vexai.nl/en/privacy' : 'https://vexai.nl/privacy',
     alternates: {
-      nl: 'https://www.vexai.nl/privacy',
-      en: 'https://www.vexai.nl/en/privacy',
-      xDefault: 'https://www.vexai.nl/privacy',
+      nl: 'https://vexai.nl/privacy',
+      en: 'https://vexai.nl/en/privacy',
+      xDefault: 'https://vexai.nl/privacy',
     },
   })
 

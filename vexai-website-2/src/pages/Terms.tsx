@@ -14,11 +14,11 @@ export default function Terms() {
     description: isEn
       ? 'The general terms and conditions of Vexai, sole proprietorship of Renee de Ruijter in Capelle aan den IJssel.'
       : 'De algemene voorwaarden van Vexai, eenmanszaak van Renee de Ruijter in Capelle aan den IJssel.',
-    canonical: isEn ? 'https://www.vexai.nl/en/terms' : 'https://www.vexai.nl/voorwaarden',
+    canonical: isEn ? 'https://vexai.nl/en/terms' : 'https://vexai.nl/voorwaarden',
     alternates: {
-      nl: 'https://www.vexai.nl/voorwaarden',
-      en: 'https://www.vexai.nl/en/terms',
-      xDefault: 'https://www.vexai.nl/voorwaarden',
+      nl: 'https://vexai.nl/voorwaarden',
+      en: 'https://vexai.nl/en/terms',
+      xDefault: 'https://vexai.nl/voorwaarden',
     },
   })
 

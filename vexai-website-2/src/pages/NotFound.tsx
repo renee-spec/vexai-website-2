@@ -25,11 +25,11 @@ function NotFoundInner({ lang }: { lang: 'nl' | 'en' }) {
     lang,
     title: `404 | Vexai`,
     description: c.h,
-    canonical: lang === 'en' ? 'https://www.vexai.nl/en' : 'https://www.vexai.nl/',
+    canonical: lang === 'en' ? 'https://vexai.nl/en' : 'https://vexai.nl/',
     alternates: {
-      nl: 'https://www.vexai.nl/',
-      en: 'https://www.vexai.nl/en',
-      xDefault: 'https://www.vexai.nl/',
+      nl: 'https://vexai.nl/',
+      en: 'https://vexai.nl/en',
+      xDefault: 'https://vexai.nl/',
     },
   })
   return (
