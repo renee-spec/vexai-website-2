@@ -102,7 +102,7 @@ export const terms: Record<Lang, TermsDoc> = {
         h: 'Artikel 7. Facturering en betaling',
         body: [
           '7.1 De set-up fee wordt gefactureerd zodra de Overeenkomst tot stand komt en moet onmiddellijk zijn voldaan. Vexai start pas met de bouw nadat de set-up fee is betaald.',
-          '7.2 Doorlopende en maandelijkse vergoedingen worden vooraf betaald, vóór aanvang van de betreffende maand. Voor overige eenmalige facturen geldt een betalingstermijn van 14 dagen na factuurdatum, tenzij anders overeengekomen.',
+          '7.2 Doorlopende en maandelijkse vergoedingen worden vooraf betaald, vóór aanvang van de betreffende maand. Voor overige eenmalige facturen geldt een betalingstermijn van 7 dagen na factuurdatum, tenzij anders overeengekomen.',
           '7.3 Bezwaren tegen een factuur schorten de betalingsverplichting niet op.',
           '7.4 Bij niet-tijdige betaling is Opdrachtgever zonder nadere ingebrekestelling de wettelijke handelsrente (art. 6:119a BW) verschuldigd vanaf de vervaldatum.',
           '7.5 Bij uitblijven van tijdige betaling stuurt Vexai een betalingsherinnering. Wordt de factuur niet binnen 30 dagen na die herinnering voldaan, dan kan Vexai naast de wettelijke handelsrente redelijke buitengerechtelijke incassokosten in rekening brengen. Alle verdere kosten van invordering, waaronder de inschakeling van een incassobureau en gerechtelijke kosten, komen voor rekening van Opdrachtgever, met als minimum de buitengerechtelijke incassokosten conform de Wet Incassokosten (WIK).',
@@ -328,7 +328,7 @@ export const terms: Record<Lang, TermsDoc> = {
         h: 'Article 7. Invoicing and payment',
         body: [
           '7.1 The set-up fee is invoiced as soon as the Agreement is formed and is due immediately. Vexai only starts the build once the set-up fee has been paid.',
-          '7.2 Recurring and monthly fees are paid in advance, before the start of the month concerned. Other one-off invoices have a payment term of 14 days from the invoice date, unless agreed otherwise.',
+          '7.2 Recurring and monthly fees are paid in advance, before the start of the month concerned. Other one-off invoices have a payment term of 7 days from the invoice date, unless agreed otherwise.',
           '7.3 Objections to an invoice do not suspend the payment obligation.',
           '7.4 In the event of late payment, the Client owes the statutory commercial interest (Article 6:119a of the Dutch Civil Code) from the due date, without any further notice of default.',
           '7.5 If timely payment is not made, Vexai sends a payment reminder. If the invoice is not paid within 30 days of that reminder, Vexai may charge reasonable extrajudicial collection costs in addition to the statutory commercial interest. All further collection costs, including the engagement of a collection agency and legal costs, are for the account of the Client, with the statutory extrajudicial collection costs (Wet Incassokosten, WIK) as a minimum.',
