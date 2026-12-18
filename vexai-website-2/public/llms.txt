@@ -2,14 +2,14 @@
 
 > Vexai helpt bedrijven in Nederland en wereldwijd met AI, van de eerste stap tot volledige AI-implementatie. Begrijpelijk, menselijk en direct toepasbaar in het dagelijkse werk. We beginnen altijd bij het werk van de ondernemer en kijken samen waar AI echt tijd oplevert.
 
-Vexai is opgericht door Renee de Ruijter en is gevestigd in Capelle aan den IJssel (KvK 99776952, btw NL005409942B36). We werken voor ondernemers, zzp'ers, het mkb en teams, in Nederland en wereldwijd. Alle prijzen zijn exclusief btw.
+Vexai is opgericht door Renee de Ruijter en is gevestigd in Capelle aan den IJssel (KvK 99776952, btw NL005409942B36). We werken voor ondernemers, zzp'ers, het mkb en teams. Alle prijzen zijn exclusief btw.
 
 ## Diensten
 
 - [AI-scan](https://vexai.nl/ai-scan): een bezoek van 1 tot 1,5 uur (op kantoor of via Google Meet) en daarna een overzicht in gewone taal van waar AI het meeste tijd oplevert. €500. Bij een bezoek op locatie €0,25/km reiskosten. Ga je verder met een AI agent, dan gaat de €500 volledig van de setupkosten af.
 - [AI agents](https://vexai.nl/ai-agents): een AI agent die het bedrijf kent, gekoppeld is aan de eigen tools en terugkerend werk oppakt, ingericht met het CAST-systeem. Solo €1.500, Business €3.000. Optioneel ondersteuning en doorontwikkeling €195 per maand, maandelijks opzegbaar.
 - [AI automatiseringen](https://vexai.nl/ai-automatiseringen): gerichte automatiseringen tussen bestaande tools. Eenvoudig vanaf €750, middelgroot €1.250, complex €2.500.
-- [AI consultancy](https://vexai.nl/ai-consultancy): 1:1 AI-advies en sparring (€150 per uur) en team workshops tot 8 personen (halve dag €650, hele dag €1.150).
+- [AI consultancy](https://vexai.nl/ai-consultancy): 1:1 AI-advies en sparring (€150 per uur), team workshops tot 8 personen (halve dag €650, hele dag €1.150) en trajecten op projectbasis waarin we langere tijd meekijken (vaste projectprijs op maat, op aanvraag).
 
 ## Het CAST-systeem
 

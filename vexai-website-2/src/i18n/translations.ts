@@ -143,7 +143,7 @@ const nl = {
       sending: 'Versturen...',
       privacyPre: 'We gebruiken je gegevens alleen om je terug te bellen. Lees de',
       privacyLink: 'privacyverklaring',
-      okTitle: 'Dank je, ik bel je snel terug.',
+      okTitle: 'Bedankt voor je aanvraag!',
       okBody: 'Ik neem zo snel mogelijk contact met je op.',
       error: 'Versturen lukte niet. Probeer het opnieuw of stuur een WhatsApp.',
     },
@@ -189,7 +189,7 @@ const nl = {
 
   footer: {
     built: 'vexai.nl, gebouwd in Rotterdam',
-    place: 'Capelle aan den IJssel (actief in Nederland en wereldwijd)',
+    place: 'Capelle aan den IJssel',
     kvk: 'KvK: 99776952',
     vat: 'BTW: NL005409942B36',
     blog: 'Blog',
@@ -217,6 +217,9 @@ const nl = {
     price: 'Investering',
     includes: 'Wat je krijgt',
     more: 'Meer lezen',
+    contact: 'Neem contact op',
+    home: 'Home',
+    crumbs: 'Kruimelpad',
   },
   legal: {
     back: 'terug naar home',
@@ -368,8 +371,8 @@ const en: Translations = {
       sending: 'Sending...',
       privacyPre: 'We only use your details to call you back. Read the',
       privacyLink: 'privacy statement',
-      okTitle: "Thanks, I'll call you back soon.",
-      okBody: "I'll get in touch as soon as possible.",
+      okTitle: 'Thanks for your request!',
+      okBody: "I'll get in touch with you as soon as possible.",
       error: "Sending didn't work. Please try again or send a WhatsApp.",
     },
   },
@@ -414,7 +417,7 @@ const en: Translations = {
 
   footer: {
     built: 'vexai.nl, built in Rotterdam',
-    place: 'Capelle aan den IJssel (active in the Netherlands and worldwide)',
+    place: 'Capelle aan den IJssel',
     kvk: 'Chamber of Commerce (KvK): 99776952',
     vat: 'VAT: NL005409942B36',
     blog: 'Blog',
@@ -442,6 +445,9 @@ const en: Translations = {
     price: 'Investment',
     includes: 'What you get',
     more: 'Read more',
+    contact: 'Get in touch',
+    home: 'Home',
+    crumbs: 'Breadcrumb',
   },
   legal: {
     back: 'back to home',

@@ -10,10 +10,13 @@ import { useSwell } from '../hooks/useSwell'
 import { useLang } from '../i18n'
 import { about, blog, blogPosts, services, servicesOverview } from '../i18n/pages'
 
-import { homeHash, PAGES, seoLinks, type PageKey, type ServiceKey } from '../routes'
-import { serviceJsonLd } from '../seo/jsonld'
+import { Link } from 'react-router'
+import { homeHash, PAGES, path, seoLinks, SITE, type PageKey, type ServiceKey } from '../routes'
+import { breadcrumbJsonLd, serviceJsonLd } from '../seo/jsonld'
 
-function usePage(key: PageKey, title: string, description: string, jsonLd?: object) {
+type Crumb = { label: string; to?: string }
+
+function usePage(key: PageKey, title: string, description: string, crumbs: Crumb[], jsonLd?: object) {
   const { lang } = useLang()
   useSeo({
     lang,
@@ -21,7 +24,10 @@ function usePage(key: PageKey, title: string, description: string, jsonLd?: obje
     description,
     ...seoLinks(key, lang),
     robots: PAGES[key].noindex ? 'noindex, follow' : undefined,
-    jsonLd,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [...(jsonLd ? [jsonLd] : []), breadcrumbJsonLd(crumbs, SITE + PAGES[key][lang])],
+    },
   })
   useReveal()
   useEffect(() => {
@@ -30,15 +36,69 @@ function usePage(key: PageKey, title: string, description: string, jsonLd?: obje
   }, [])
 }
 
-/** Dark header band with the same atmosphere image as the home hero, so the nav stays readable. */
-function PageHero({ kicker, h1, intro }: { kicker?: string; h1: string; intro?: string }) {
+/** Breadcrumb trail for a page: Home / [Diensten /] page. */
+function useCrumbs(key: PageKey, label: string): Crumb[] {
+  const { lang, t } = useLang()
+  const home = { label: t.page.home, to: path('home', lang) }
+  if (key === 'services' || key === 'about' || key === 'blog') return [home, { label }]
+  return [home, { label: t.nav.services, to: path('services', lang) }, { label }]
+}
+
+function Check() {
+  return (
+    <svg className="hl-icon" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M5 8.2 7.1 10.3 11 6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/**
+ * Calm header band for every subpage: the atmosphere photo darkened and blurred,
+ * breadcrumb, H1, short intro, a contact button and two short highlights.
+ */
+function PageHero({
+  crumbs,
+  h1,
+  intro,
+  highlights,
+}: {
+  crumbs: Crumb[]
+  h1: string
+  intro?: string
+  highlights: string[]
+}) {
+  const { t, lang } = useLang()
+  const swell = useSwell<HTMLAnchorElement>()
   return (
     <section className="hero page-hero" style={{ padding: 0 }}>
       <img className="bg" src="/img/atmos.jpg" alt="" />
       <div className="hero-in">
-        {kicker ? <p className="page-kicker">{kicker}</p> : <p className="page-kicker">Vexai</p>}
+        <nav className="crumbs" aria-label={t.page.crumbs}>
+          <ol>
+            {crumbs.map((c) => (
+              <li key={c.label}>
+                {c.to ? <Link to={c.to}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
         <h1>{h1}</h1>
         {intro ? <p className="lead">{intro}</p> : null}
+        <div className="page-hero-cta">
+          <SectionLink className="btn btn-accent" to={homeHash(lang, 'contact')} onMouseMove={swell}>
+            <span className="fill" aria-hidden="true" />
+            {t.page.contact}
+          </SectionLink>
+          <ul className="hl">
+            {highlights.map((h) => (
+              <li key={h}>
+                <Check />
+                {h}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )
@@ -76,10 +136,11 @@ function Shell({ children }: { children: ReactNode }) {
 export function ServicesPage() {
   const { lang, t } = useLang()
   const c = servicesOverview[lang]
-  usePage('services', c.title, c.description)
+  const crumbs = useCrumbs('services', t.nav.services)
+  usePage('services', c.title, c.description, crumbs)
   return (
     <Shell>
-      <PageHero kicker={t.nav.services} h1={c.h1} intro={c.intro} />
+      <PageHero crumbs={crumbs} h1={c.h1} intro={c.intro} highlights={c.highlights} />
       <section>
         <div className="wrap">
           <ServiceCards />
@@ -93,10 +154,11 @@ export function ServicesPage() {
 export function ServicePage({ k }: { k: ServiceKey }) {
   const { lang, t } = useLang()
   const s = services[lang][k]
-  usePage(k, s.title, s.description, serviceJsonLd(k, lang))
+  const crumbs = useCrumbs(k, s.name)
+  usePage(k, s.title, s.description, crumbs, serviceJsonLd(k, lang))
   return (
     <Shell>
-      <PageHero kicker={t.nav.services} h1={s.h1} intro={s.intro} />
+      <PageHero crumbs={crumbs} h1={s.h1} intro={s.intro} highlights={s.highlights} />
       {s.sections.map((sec) => (
         <section className="page-sec" key={sec.h2}>
           <div className="wrap">
@@ -148,7 +210,14 @@ export function ServicePage({ k }: { k: ServiceKey }) {
                       {p.label}
                       {p.note ? <small>{p.note}</small> : null}
                     </dt>
-                    <dd>{p.price}</dd>
+                    <dd>
+                      {p.price}
+                      {p.cta ? (
+                        <SectionLink className="price-cta" to={homeHash(lang, 'contact')}>
+                          {p.cta} →
+                        </SectionLink>
+                      ) : null}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -167,12 +236,13 @@ export function ServicePage({ k }: { k: ServiceKey }) {
 }
 
 export function AboutPage() {
-  const { lang } = useLang()
+  const { lang, t } = useLang()
   const a = about[lang]
-  usePage('about', a.title, a.description)
+  const crumbs = useCrumbs('about', t.nav.about)
+  usePage('about', a.title, a.description, crumbs)
   return (
     <Shell>
-      <PageHero h1={a.h1} />
+      <PageHero crumbs={crumbs} h1={a.h1} intro={a.intro} highlights={a.highlights} />
       <section>
         <div className="wrap story">
           <div className="copy">
@@ -213,10 +283,11 @@ export function BlogPage() {
   const { lang } = useLang()
   const b = blog[lang]
   const posts = blogPosts[lang]
-  usePage('blog', b.title, b.description)
+  const crumbs = useCrumbs('blog', b.h1)
+  usePage('blog', b.title, b.description, crumbs)
   return (
     <Shell>
-      <PageHero h1={b.h1} intro={b.intro} />
+      <PageHero crumbs={crumbs} h1={b.h1} intro={b.intro} highlights={b.highlights} />
       {posts.length ? (
         <section>
           <div className="wrap blog-list">

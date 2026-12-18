@@ -1892,28 +1892,96 @@ footer {
 
 /* ── subpages ──────────────────────────────── */
 .hero.page-hero {
-  min-height: min(78vh, 720px);
+  min-height: 0;
   align-items: flex-end;
-  padding-bottom: clamp(48px, 7vw, 96px) !important;
+  padding: 0 !important;
+}
+/* calmer photo: darker, desaturated and slightly blurred so the white text stands out */
+.page-hero img.bg {
+  filter: blur(9px) saturate(0.55) brightness(0.5);
+  transform: scale(1.12);
+}
+body.go .page-hero img.bg {
+  transform: scale(1.08);
+}
+.hero.page-hero::before {
+  background: linear-gradient(180deg, rgba(10, 13, 22, 0.55) 0%, rgba(10, 13, 22, 0.72) 100%);
 }
 .page-hero .hero-in {
-  padding-top: 130px;
+  padding-top: clamp(130px, 16vw, 180px);
+  padding-bottom: clamp(56px, 7vw, 96px);
 }
 .page-hero h1 {
-  font-size: clamp(2.3rem, 1rem + 4.4vw, 4.8rem);
+  font-size: clamp(2.2rem, 1rem + 4vw, 4.2rem);
   max-width: 20ch;
+  margin-bottom: 22px;
 }
 .page-hero .lead {
   max-width: 58ch;
-  margin-bottom: 0;
+  margin-bottom: 34px;
+  opacity: 0.9;
 }
-.page-kicker {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  opacity: 0.8;
-  margin: 0 0 18px;
+.crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 26px;
+  padding: 0;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 6px;
+  opacity: 0.6;
+}
+.crumbs a {
+  color: rgba(255, 255, 255, 0.82);
+  transition: color var(--d-micro) var(--ease);
+}
+.crumbs a:hover {
+  color: #fff;
+}
+.crumbs [aria-current] {
+  color: #fff;
+}
+.page-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 36px;
+}
+.hl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+.hl li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hl-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #fff;
+}
+.price-cta {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.price-cta:hover {
+  color: var(--accent);
 }
 .page-sec {
   padding-bottom: 0;

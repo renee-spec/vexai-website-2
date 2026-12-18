@@ -12,6 +12,8 @@ export interface PriceLine {
   label: string
   price: string
   note?: string
+  /** button text; links to the call-back form */
+  cta?: string
 }
 
 export interface ServiceContent {
@@ -23,6 +25,8 @@ export interface ServiceContent {
   description: string
   h1: string
   intro: string
+  /** two short lines with an icon under the hero button */
+  highlights: string[]
   sections: Section[]
   includes: string[]
   prices: PriceLine[]
@@ -44,6 +48,10 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       h1: 'AI-scan: zie direct waar AI jouw bedrijf tijd oplevert',
       intro:
         'Veel ondernemers willen iets met AI, maar weten niet waar ze moeten beginnen. Met een AI-scan kijken we eerst naar jouw dagelijkse werk, voordat je ergens geld of tijd in steekt. Zo weet je precies wat wel werkt voor jouw bedrijf en wat je rustig kunt overslaan.',
+      highlights: [
+        'Binnen anderhalf uur zie je waar AI jou tijd oplevert',
+        'Op jouw kantoor of via Google Meet',
+      ],
       sections: [
         {
           kind: 'steps',
@@ -78,6 +86,10 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       h1: 'AI agents die echt meedraaien in jouw bedrijf',
       intro:
         'Een losse chat helpt je alleen als jij er elke keer achter gaat zitten en alles opnieuw uitlegt. Een AI agent van Vexai kent jouw bedrijf, is gekoppeld aan de tools die je al gebruikt en pakt terugkerende taken zelf op. Jij houdt de regie, terwijl het voorbereidende werk alvast klaarstaat.',
+      highlights: [
+        'Gekoppeld aan de tools die je al gebruikt',
+        'Jij houdt altijd zelf de regie',
+      ],
       sections: [
         {
           kind: 'list',
@@ -147,6 +159,10 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       h1: 'AI automatiseringen die jouw losse tools verbinden',
       intro:
         'Soms heb je geen complete AI agent nodig, maar één vervelend proces dat elke week te veel tijd kost. Denk aan aanvragen die handmatig overgetypt worden, opvolging die blijft liggen of gegevens die tussen twee systemen heen en weer moeten. Dan bouwen we een gerichte automatisering die dit stil op de achtergrond voor je oplost.',
+      highlights: [
+        'Verbindt je losse tools, zodat je niets dubbel invoert',
+        'Stabiel gebouwd en in gewone taal uitgelegd',
+      ],
       sections: [
         {
           kind: 'list',
@@ -190,10 +206,14 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       card: 'Praktisch AI-advies, 1:1 sparring en workshops voor jou of je team, in gewone taal.',
       title: 'AI consultancy, advies en trainingen | Vexai',
       description:
-        'Praktisch AI-advies, 1:1 sparring en workshops voor ondernemers en teams. Heldere keuzes zonder jargon, vanaf €150 per uur excl. btw.',
+        'Praktisch AI-advies, 1:1 sparring en workshops voor ondernemers en teams. Heldere keuzes in gewone taal, vanaf €150 per uur excl. btw.',
       h1: 'AI consultancy en training in gewone taal',
       intro:
         'De ontwikkelingen in AI gaan razendsnel. Als ondernemer wil je weten wat echt nuttig is voor jouw bedrijf, zonder elke week zelf het nieuws bij te hoeven houden. Met AI consultancy denken we met je mee, adviseren we over tools en keuzes, en nemen we jou of je team praktisch mee.',
+      highlights: [
+        'Praktisch en op maat voor jouw bedrijf',
+        'Mogelijk in het Nederlands en Engels',
+      ],
       sections: [
         {
           kind: 'list',
@@ -207,6 +227,32 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
               title: 'Team workshops (tot 8 personen)',
               body: 'Een praktische halve of hele dag met voorbeelden uit jullie eigen werk, zodat iedereen dezelfde dag nog slimmer met AI werkt.',
             },
+            {
+              title: 'Traject op projectbasis',
+              body: 'We kijken voor langere tijd mee in je bedrijf. Hoe lang dat duurt, hangt af van hoe uitgebreid of complex het project is. Daar maken we vooraf samen duidelijke afspraken over.',
+            },
+          ],
+        },
+        {
+          kind: 'list',
+          h2: 'Wat je krijgt bij een traject op projectbasis',
+          items: [
+            {
+              title: 'Meekijken in de praktijk',
+              body: 'We kijken langere tijd mee in jullie dagelijkse werk, zodat we zien waar het echt tijd kost.',
+            },
+            {
+              title: 'Meedenken over keuzes en tools',
+              body: 'We denken mee over de juiste keuzes en welke AI-tools bij jullie passen. En welke je beter kunt laten liggen.',
+            },
+            {
+              title: 'Samen opzetten en testen',
+              body: 'We zetten oplossingen stap voor stap samen op en testen ze, voordat jullie er echt mee gaan werken.',
+            },
+            {
+              title: 'Je team praktisch meenemen',
+              body: 'Iedereen leert ermee werken, met voorbeelden uit jullie eigen werk.',
+            },
           ],
         },
       ],
@@ -214,11 +260,18 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         'Persoonlijk meedenken over plannen, tools, veiligheid en vervolgstappen',
         'Op de hoogte blijven van wat er nieuw is in AI',
         'Workshops met voorbeelden uit jullie eigen werk',
+        'Bij een traject: langere tijd meekijken en oplossingen samen opzetten en testen',
       ],
       prices: [
-        { label: '1:1 advies, consultancy of losse begeleiding', price: '€150 per uur excl. btw' },
+        { label: '1:1 advies en sparring', price: '€150 per uur excl. btw' },
         { label: 'Workshop halve dag', price: '€650 excl. btw', note: '4 uur, tot 8 personen' },
         { label: 'Workshop hele dag', price: '€1.150 excl. btw', note: 'Tot 8 personen' },
+        {
+          label: 'Traject op projectbasis',
+          price: 'Vaste projectprijs op maat',
+          note: 'Op aanvraag, afhankelijk van de omvang van het project',
+          cta: 'Vraag een voorstel aan',
+        },
       ],
       notes: [],
       fromPrice: 150,
@@ -234,6 +287,10 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       h1: 'AI scan: see right away where AI saves your business time',
       intro:
         "Many business owners want to do something with AI, but don't know where to start. With an AI scan we first look at your daily work, before you put money or time into anything. That way you know exactly what works for your business and what you can safely skip.",
+      highlights: [
+        'Within an hour and a half you see where AI saves you time',
+        'At your office or via Google Meet',
+      ],
       sections: [
         {
           kind: 'steps',
@@ -268,6 +325,10 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       h1: 'AI agents that really run along in your business',
       intro:
         'A standalone chat only helps when you sit down every time and explain everything again. A Vexai AI agent knows your business, is connected to the tools you already use and picks up recurring tasks by itself. You stay in charge, while the preparatory work is ready and waiting.',
+      highlights: [
+        'Connected to the tools you already use',
+        'You always stay in charge',
+      ],
       sections: [
         {
           kind: 'list',
@@ -337,6 +398,10 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       h1: 'AI automations that connect your separate tools',
       intro:
         "Sometimes you don't need a complete AI agent, just a fix for one annoying process that takes too much time every week. Think of requests that are retyped by hand, follow-ups that get left behind or data that has to move back and forth between two systems. Then we build a targeted automation that quietly takes care of it in the background.",
+      highlights: [
+        'Connects your separate tools, so you never enter anything twice',
+        'Built to last and explained in plain language',
+      ],
       sections: [
         {
           kind: 'list',
@@ -380,10 +445,14 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       card: 'Practical AI advice, 1:1 sparring and workshops for you or your team, in plain language.',
       title: 'AI consultancy, advice and training | Vexai',
       description:
-        'Practical AI advice, 1:1 sparring and workshops for business owners and teams. Clear choices without jargon, from €150 per hour excl. VAT.',
+        'Practical AI advice, 1:1 sparring and workshops for business owners and teams. Clear choices in plain language, from €150 per hour excl. VAT.',
       h1: 'AI consultancy and training in plain language',
       intro:
         "AI is developing at lightning speed. As a business owner you want to know what's actually useful for your business, without having to follow the news every week. With AI consultancy we think along with you, advise on tools and choices, and take you or your team along in a practical way.",
+      highlights: [
+        'Practical and tailored to your business',
+        'Available in Dutch and English',
+      ],
       sections: [
         {
           kind: 'list',
@@ -397,6 +466,32 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
               title: 'Team workshops (up to 8 people)',
               body: 'A practical half or full day with examples from your own work, so everyone works smarter with AI that same day.',
             },
+            {
+              title: 'Project-based engagement',
+              body: 'We stay involved in your business for a longer period. How long depends on how extensive or complex the project is. We agree on that together up front.',
+            },
+          ],
+        },
+        {
+          kind: 'list',
+          h2: 'What you get with a project-based engagement',
+          items: [
+            {
+              title: 'Looking along in practice',
+              body: 'We follow your day-to-day work for a longer period, so we see where time really goes.',
+            },
+            {
+              title: 'Thinking along on choices and tools',
+              body: 'We help you make the right choices and pick the AI tools that fit you. And the ones you can skip.',
+            },
+            {
+              title: 'Setting up and testing together',
+              body: 'We set up solutions step by step together and test them before you start using them for real.',
+            },
+            {
+              title: 'Taking your team along',
+              body: 'Everyone learns to work with it, using examples from your own work.',
+            },
           ],
         },
       ],
@@ -404,11 +499,18 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         'Thinking along personally about plans, tools, security and next steps',
         "Staying up to date on what's new in AI",
         'Workshops with examples from your own work',
+        'With a project: longer involvement, and setting up and testing solutions together',
       ],
       prices: [
-        { label: '1:1 advice, consultancy or separate guidance', price: '€150 per hour excl. VAT' },
+        { label: '1:1 advice and sparring', price: '€150 per hour excl. VAT' },
         { label: 'Half-day workshop', price: '€650 excl. VAT', note: '4 hours, up to 8 people' },
         { label: 'Full-day workshop', price: '€1,150 excl. VAT', note: 'Up to 8 people' },
+        {
+          label: 'Project-based engagement',
+          price: 'Fixed project price, tailored',
+          note: 'On request, depending on the scope of the project',
+          cta: 'Request a proposal',
+        },
       ],
       notes: [],
       fromPrice: 150,
@@ -416,7 +518,10 @@ export const services: Record<Lang, Record<ServiceKey, ServiceContent>> = {
   },
 }
 
-export const servicesOverview: Record<Lang, { title: string; description: string; h1: string; intro: string }> = {
+export const servicesOverview: Record<
+  Lang,
+  { title: string; description: string; h1: string; intro: string; highlights: string[] }
+> = {
   nl: {
     title: 'Diensten | AI-scan, AI agents, automatiseringen en consultancy | Vexai',
     description:
@@ -424,6 +529,7 @@ export const servicesOverview: Record<Lang, { title: string; description: string
     h1: 'Hoe wij je helpen met AI',
     intro:
       'Elke ondernemer loopt ergens anders op vast. Daarom beginnen we altijd bij jouw werk en kijken we samen waar AI echt tijd oplevert. Soms is dat een AI agent die terugkerend werk overneemt, soms een gerichte automatisering tussen je systemen, en soms helder advies of een training voor jou en je team.',
+    highlights: ['We beginnen altijd bij jouw dagelijkse werk', 'Van een losse AI-scan tot een langer traject'],
   },
   en: {
     title: 'Services | AI scan, AI agents, automations and consultancy | Vexai',
@@ -432,6 +538,7 @@ export const servicesOverview: Record<Lang, { title: string; description: string
     h1: 'How we help you with AI',
     intro:
       "Every business owner gets stuck somewhere different. That's why we always start with your work and look together at where AI really saves time. Sometimes that's an AI agent that takes over recurring work, sometimes a targeted automation between your systems, and sometimes clear advice or a training for you and your team.",
+    highlights: ['We always start with your daily work', 'From a single AI scan to a longer engagement'],
   },
 }
 
@@ -441,6 +548,8 @@ export const about: Record<
     title: string
     description: string
     h1: string
+    intro: string
+    highlights: string[]
     storyH2: string
     story: string[]
     caption: string
@@ -454,6 +563,9 @@ export const about: Record<
     description:
       'Maak kennis met Renee de Ruijter, oprichter van Vexai. Waarom ik ondernemers help met begrijpelijke, menselijke en direct toepasbare AI.',
     h1: 'Over Vexai',
+    intro:
+      'Vexai is opgericht door Renee de Ruijter. Ik help ondernemers om AI zo in te zetten dat het echt werk uit handen neemt.',
+    highlights: ['Je hebt direct contact met mij', 'Uitleg in gewone taal, met voorbeelden uit jouw werk'],
     storyH2: 'Ik zou het weten. Ik heb het zelf meegemaakt.',
     story: [
       'Vier jaar geleden wilde ik een nieuwe skill leren en mijn leven met ADHD makkelijker maken. Mijn hoofd zat vol ideeën, maar administratie, mailtjes en planning kostten me veel energie. Ik wilde meer ruimte om iets met die ideeën te doen.',
@@ -465,16 +577,16 @@ export const about: Record<
     howH2: 'Hoe Vexai werkt',
     how: [
       {
-        title: 'Persoonlijk contact',
-        body: 'Je hebt gewoon contact met mij. Ik bel je terug, denk mee en blijf bereikbaar als je een vraag hebt.',
+        title: 'Je belt gewoon met mij',
+        body: 'Ik bel je zelf terug, denk met je mee en blijf je aanspreekpunt. Ook als het allemaal draait.',
       },
       {
-        title: 'Geen jargon',
-        body: 'We leggen alles uit in gewone taal. Je hoeft niet technisch te zijn om er iets aan te hebben.',
+        title: 'Ik leg uit wat ik doe',
+        body: 'Zoals ik het zelf ook had willen horen. Je hoeft niet technisch te zijn om te snappen wat er gebeurt.',
       },
       {
-        title: 'Bouwen op echte problemen',
-        body: 'We bouwen pas iets als duidelijk is waar jij tijd verliest. Geen standaard pakket, maar iets dat bij jouw bedrijf past.',
+        title: 'Eerst kijken, dan bouwen',
+        body: 'We beginnen bij waar jij nu tijd aan kwijt bent. Pas als dat duidelijk is, bouwen we iets dat bij jouw bedrijf past.',
       },
     ],
   },
@@ -483,6 +595,8 @@ export const about: Record<
     description:
       'Meet Renee de Ruijter, founder of Vexai. Why I help business owners with AI that is understandable, human and directly usable.',
     h1: 'About Vexai',
+    intro: 'Vexai was founded by Renee de Ruijter. I help business owners use AI in a way that really takes work off their hands.',
+    highlights: ['You deal with me directly', 'Explained in plain language, with examples from your work'],
     storyH2: "Believe me. I've been there myself.",
     story: [
       'Four years ago I wanted to learn a new skill and make my life with ADHD easier. My head was full of ideas, but admin, emails and planning drained my energy. I wanted more room to actually do something with those ideas.',
@@ -494,16 +608,16 @@ export const about: Record<
     howH2: 'How Vexai works',
     how: [
       {
-        title: 'Personal contact',
-        body: 'You simply deal with me. I call you back, think along with you and stay available when you have a question.',
+        title: 'You simply call me',
+        body: 'I call you back myself, think along with you and stay your point of contact. Also once everything is running.',
       },
       {
-        title: 'No jargon',
-        body: "We explain everything in plain language. You don't need to be technical to get value from it.",
+        title: 'I explain what I do',
+        body: "The way I would have wanted to hear it myself. You don't need to be technical to understand what's happening.",
       },
       {
-        title: 'Built on real problems',
-        body: "We only build something once it's clear where you lose time. Not a standard package, but something that fits your business.",
+        title: 'Look first, then build',
+        body: 'We start with where you lose time today. Only once that is clear do we build something that fits your business.',
       },
     ],
   },
@@ -519,17 +633,22 @@ export interface BlogPost {
 /** Add articles here. While both lists are empty, /blog and /en/blog stay noindex and out of the sitemap. */
 export const blogPosts: Record<Lang, BlogPost[]> = { nl: [], en: [] }
 
-export const blog: Record<Lang, { title: string; description: string; h1: string; intro: string }> = {
+export const blog: Record<
+  Lang,
+  { title: string; description: string; h1: string; intro: string; highlights: string[] }
+> = {
   nl: {
     title: 'Blog | Vexai',
     description: 'Praktische artikelen, voorbeelden en updates over AI voor ondernemers.',
     h1: 'Blog',
     intro: 'Binnenkort delen we hier praktische artikelen, voorbeelden en updates over AI voor ondernemers.',
+    highlights: ['Praktische artikelen over AI voor ondernemers', 'Voorbeelden die je direct kunt gebruiken'],
   },
   en: {
     title: 'Blog | Vexai',
     description: 'Practical articles, examples and updates about AI for business owners.',
     h1: 'Blog',
     intro: "Soon we'll share practical articles, examples and updates about AI for business owners here.",
+    highlights: ['Practical articles about AI for business owners', 'Examples you can use right away'],
   },
 }

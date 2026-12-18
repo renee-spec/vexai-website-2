@@ -66,7 +66,6 @@ export function serviceJsonLd(key: ServiceKey, lang: Lang) {
   const s = services[lang][key]
   const url = SITE + PAGES[key][lang]
   return {
-    '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${url}#service`,
     name: s.name,
@@ -95,5 +94,18 @@ export function serviceJsonLd(key: ServiceKey, lang: Lang) {
         valueAddedTaxIncluded: false,
       },
     },
+  }
+}
+
+/** BreadcrumbList for a subpage; the last crumb is the page itself. */
+export function breadcrumbJsonLd(crumbs: { label: string; to?: string }[], pageUrl: string) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      item: c.to ? SITE + (c.to === '/' ? '/' : c.to) : pageUrl,
+    })),
   }
 }
