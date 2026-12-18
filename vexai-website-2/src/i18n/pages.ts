@@ -563,8 +563,7 @@ export const about: Record<
     description:
       'Maak kennis met Renee de Ruijter, oprichter van Vexai. Waarom ik ondernemers help met begrijpelijke, menselijke en direct toepasbare AI.',
     h1: 'Over Vexai',
-    intro:
-      'Vexai is opgericht door Renee de Ruijter. Ik help ondernemers om AI zo in te zetten dat het echt werk uit handen neemt.',
+    intro: 'Ik help ondernemers om AI zo in te zetten dat het echt werk uit handen neemt.',
     highlights: ['Je hebt direct contact met mij', 'Uitleg in gewone taal, met voorbeelden uit jouw werk'],
     storyH2: 'Ik zou het weten. Ik heb het zelf meegemaakt.',
     story: [
@@ -595,7 +594,7 @@ export const about: Record<
     description:
       'Meet Renee de Ruijter, founder of Vexai. Why I help business owners with AI that is understandable, human and directly usable.',
     h1: 'About Vexai',
-    intro: 'Vexai was founded by Renee de Ruijter. I help business owners use AI in a way that really takes work off their hands.',
+    intro: 'I help business owners use AI in a way that really takes work off their hands.',
     highlights: ['You deal with me directly', 'Explained in plain language, with examples from your work'],
     storyH2: "Believe me. I've been there myself.",
     story: [
