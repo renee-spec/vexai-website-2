@@ -34,7 +34,7 @@ export default function Faq() {
   }, [t])
 
   return (
-    <section style={{ paddingTop: 0 }}>
+    <section id="faq" style={{ paddingTop: 0 }}>
       <div className="wrap">
         <SplitChars as="h2" className="h2" text={t.faq.h2} />
         <div className="faq-list">

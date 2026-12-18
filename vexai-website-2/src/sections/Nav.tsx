@@ -2,21 +2,15 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useSwell } from '../hooks/useSwell'
 import { useLang } from '../i18n'
+import { services, SERVICE_ORDER } from '../i18n/pages'
+import { counterpart, homeHash, path } from '../routes'
+import SectionLink from '../components/SectionLink'
 
 /** Same page in the other language: router links, real URLs, no JS text swapping. */
-const COUNTERPART: Record<string, { nl: string; en: string }> = {
-  '/': { nl: '/', en: '/en' },
-  '/en': { nl: '/', en: '/en' },
-  '/voorwaarden': { nl: '/voorwaarden', en: '/en/terms' },
-  '/en/terms': { nl: '/voorwaarden', en: '/en/terms' },
-  '/privacy': { nl: '/privacy', en: '/en/privacy' },
-  '/en/privacy': { nl: '/privacy', en: '/en/privacy' },
-}
-
 export function LangSwitch() {
   const { lang, t } = useLang()
   const { pathname } = useLocation()
-  const paths = COUNTERPART[pathname] ?? COUNTERPART['/']
+  const paths = counterpart(pathname)
   return (
     <div className="lang-switch" role="group" aria-label={t.nav.langLabel}>
       <Link to={paths.nl} hrefLang="nl" aria-current={lang === 'nl' ? 'page' : undefined}>
@@ -31,26 +25,39 @@ export function LangSwitch() {
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const close = () => setOpen(false)
+  const svc = services[lang]
 
   return (
     <>
       <header className="nav rv" style={{ ['--rvd' as string]: '500ms' }}>
-        <a className="nav-logo" href="#top" aria-label={t.nav.top}>
+        <Link className="nav-logo" to={path('home', lang)} aria-label={t.nav.top}>
           <span className="nav-mark" aria-hidden="true" />
           VEXAI
-        </a>
+        </Link>
         <nav className="nav-links" aria-label={t.nav.menu}>
-          <a href="#aanbod">{t.nav.services}</a>
-          <a href="#over-ons">{t.nav.about}</a>
-          <a href="#aanpak">{t.nav.approach}</a>
+          <div className="nav-drop">
+            <Link to={path('services', lang)} aria-haspopup="true">
+              {t.nav.services}
+              <svg className="nav-caret" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              </svg>
+            </Link>
+            <div className="nav-drop-panel">
+              {SERVICE_ORDER.map((k) => (
+                <Link key={k} to={path(k, lang)}>
+                  {svc[k].name}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link to={path('about', lang)}>{t.nav.about}</Link>
+          <SectionLink to={homeHash(lang, 'faq')}>{t.nav.faq}</SectionLink>
+          <SectionLink to={homeHash(lang, 'contact')}>{t.nav.contact}</SectionLink>
         </nav>
         <div className="nav-right">
           <LangSwitch />
-          <a className="nav-cta" href="#contact">
-            {t.nav.cta}
-          </a>
           <button
             className="nav-toggle"
             aria-expanded={open}
@@ -64,12 +71,25 @@ export default function Nav() {
       </header>
 
       <div className={`nav-panel ${open ? 'open' : ''}`} aria-hidden={!open}>
-        <a href="#aanbod" onClick={close}>{t.nav.services}</a>
-        <a href="#over-ons" onClick={close}>{t.nav.about}</a>
-        <a href="#aanpak" onClick={close}>{t.nav.approach}</a>
-        <a href="#contact" onClick={close} style={{ color: 'var(--accent)' }}>
-          {t.nav.cta}
-        </a>
+        <Link to={path('services', lang)} onClick={close}>
+          {t.nav.services}
+        </Link>
+        <div className="nav-panel-sub">
+          {SERVICE_ORDER.map((k) => (
+            <Link key={k} to={path(k, lang)} onClick={close}>
+              {svc[k].name}
+            </Link>
+          ))}
+        </div>
+        <Link to={path('about', lang)} onClick={close}>
+          {t.nav.about}
+        </Link>
+        <SectionLink to={homeHash(lang, 'faq')} onClick={close}>
+          {t.nav.faq}
+        </SectionLink>
+        <SectionLink to={homeHash(lang, 'contact')} onClick={close}>
+          {t.nav.contact}
+        </SectionLink>
       </div>
     </>
   )

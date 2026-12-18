@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import Nav, { Hero } from '../sections/Nav'
 import { StatementOne, Problems } from '../sections/Intro'
 import { Founder, Pillars, Objections } from '../sections/Story'
-import { Offers } from '../sections/Offers'
+import { Offers, Examples } from '../sections/Offers'
 import Contact from '../sections/Contact'
 import Faq from '../sections/Faq'
 import { FinalCta, Footer } from '../sections/Footer'
@@ -40,6 +40,7 @@ export default function Home() {
         <Pillars />
         <Objections />
         <Offers />
+        <Examples />
         <Contact />
         <Faq />
         <FinalCta />

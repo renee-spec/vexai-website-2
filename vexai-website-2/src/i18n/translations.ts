@@ -2,21 +2,24 @@ export type Lang = 'nl' | 'en'
 
 const nl = {
   nav: {
-    services: 'aanbod',
-    about: 'over ons',
-    approach: 'aanpak',
-    cta: 'bel mij terug',
-    top: 'Vexai, naar boven',
+    services: 'Diensten',
+    about: 'Over ons',
+    faq: 'Vragen',
+    contact: 'Contact',
+    servicesAll: 'Alle diensten',
+    top: 'Vexai, naar home',
     menu: 'Hoofdmenu',
     menuOpen: 'Menu openen',
     menuClose: 'Menu sluiten',
     langLabel: 'Taal kiezen',
   },
+
   hero: {
-    h1: 'AI die het werk echt van je overneemt.',
-    lead: 'We kijken eerst waar je als ondernemer tijd verliest of vastloopt. Met een AI-scan maken we daar een concreet plan voor. Daarna bouwen we de AI agent of automatisering die dat werk voor je doet.',
-    cta: 'Laat je terugbellen',
+    h1: 'Wat als AI niet ingewikkeld hoeft te zijn?',
+    lead: 'Vexai helpt bedrijven in Nederland en wereldwijd van de eerste stap tot volledige AI-implementatie. Begrijpelijk, menselijk en direct toepasbaar in jouw dagelijkse werk.',
+    cta: 'Begin vandaag nog',
   },
+
   statement: {
     big: 'AI wordt pas handig als je er minder werk door hebt.',
     subPre:
@@ -50,13 +53,13 @@ const nl = {
     ],
   },
   founder: {
-    h2: 'Ik zou het weten. Ik heb het zelf meegemaakt.',
-    p1: 'Vier jaar geleden wilde ik een nieuwe skill leren en mijn leven met ADHD makkelijker maken. Mijn hoofd zat vol ideeën, maar administratie, mailtjes en planning kostten me veel energie. Ik wilde meer ruimte om iets met die ideeën te doen.',
-    p2: "Dus dook ik in AI. Zonder technische achtergrond, met veel proberen, vastlopen en opnieuw beginnen. Inmiddels nemen mijn eigen AI agents en automatiseringen zo'n 80% van mijn saaie werk over. Wat voor mezelf begon, werd Vexai toen ik merkte hoeveel anderen hetzelfde nodig hadden.",
-    p3: 'Daarom begin ik bij elke ondernemer met dezelfde vraag die ik mezelf ooit stelde: waar gaat je energie naartoe? Pas daarna bouwen we iets, en ik leg het uit zoals ik het zelf had willen horen: in gewone taal.',
+    h2: 'Even voorstellen.',
+    body: 'Ik ben Renee de Ruijter, oprichter van Vexai. Wat ik met veel vallen en opstaan heb geleerd over AI, zet ik nu in om ondernemers echt tijd terug te geven, zonder ingewikkeld gedoe.',
+    link: 'Lees mijn verhaal',
     caption: 'Renee de Ruijter, oprichter van Vexai',
-    alt: 'Renee de Ruijter, oprichter van Vexai, in een lichte studio',
+    alt: 'Renee de Ruijter, oprichter van Vexai',
   },
+
   pillars: {
     h2: 'Het CAST-systeem van Vexai.',
     sub: 'Een losse chat wacht tot jij iets vraagt. Een AI die echt meedraait in je bedrijf kent je, weet wat hij mag doen, is gekoppeld aan je systemen en gaat zelf aan de slag. Die vier onderdelen richten we voor je in.',
@@ -97,59 +100,55 @@ const nl = {
     ],
   },
   offers: {
-    h2: 'Van AI-scan tot AI agent die meewerkt.',
-    sub: 'Eerst het plan, dan de bouw. Coaching en trainingen kun je er los bij nemen.',
-    scan: {
-      h3: 'AI-scan',
-      tag: 'stap 1',
-      body: 'We kijken mee in je bedrijf, zien waar tijd weglekt en waar AI echt waarde toevoegt. Je krijgt een concreet plan: wat we kunnen overnemen en in welke volgorde.',
-    },
-    build: {
-      h3: 'AI agents en automatiseringen',
-      tag: 'stap 2',
-      body: 'Op basis van het plan bouwen we een AI agent (Agent Studio) of automatisering die terugkerend werk overneemt, gekoppeld aan je eigen systemen.',
-      li: [
-        'Ingericht op jouw bedrijf en jouw manier van werken',
-        'Alles staat in bestanden die van jou zijn, zodat je niet vastzit aan één AI-leverancier',
-        'Daarna blijven we adviseren en houden we je op de hoogte van wat er nieuw is in AI',
-      ],
-    },
-    extrasLabel: 'Als aanvulling',
-    extras: [
+    h2: 'Hoe wij je helpen met AI.',
+    sub: 'Vier manieren om met AI aan de slag te gaan. Klik door om te zien wat je precies krijgt.',
+    more: 'Meer lezen',
+    all: 'Bekijk alle diensten',
+  },
+  examples: {
+    h2: 'Waar ondernemers ons onder andere voor inzetten',
+    items: [
       {
-        h3: '1:1 coaching',
-        body: 'Samen aan de slag met AI in je eigen werk, op jouw tempo.',
+        title: 'Inbox en opvolging',
+        body: 'Inkomende aanvragen sorteren, conceptantwoorden klaarzetten en opvolging bewaken.',
       },
       {
-        h3: 'AI Kickstart',
-        body: 'Een heldere training over de basis van AI, voor jou of je team.',
+        title: 'Afspraken en CRM',
+        body: 'Gespreksnotities samenvatten, klantgegevens bijwerken en vervolgstappen vastleggen.',
       },
       {
-        h3: 'Team workshops',
-        body: 'Een sessie met je team, op jullie eigen cases en materiaal.',
+        title: 'Offertes en documenten',
+        body: 'Vaste documenten, rapporten en voorbereidingen sneller klaarzetten in jouw eigen stijl.',
+      },
+      {
+        title: 'Terugkerende administratie',
+        body: 'Losse systemen aan elkaar koppelen zodat je niets meer dubbel hoeft in te voeren.',
       },
     ],
   },
+
   contact: {
-    h2: 'Wat kan AI jou uit handen nemen?',
-    sub: 'Laat je gegevens achter, dan bellen we je terug voor een gratis kennismaking van een halfuur. We kijken samen waar je tijd verliest en of een AI-scan zinvol is. Je hoeft niets voor te bereiden.',
+    h2: 'Laten we bellen!',
+    sub: 'Loop je ergens op vast of ben je benieuwd hoe AI jouw werk makkelijker kan maken? Laat je gegevens achter, dan bel ik je persoonlijk terug voor een gratis kennismaking. Je hoeft niets voor te bereiden, nieuwsgierig zijn is genoeg.',
+    person: 'Renee de Ruijter, Oprichter Vexai',
+    alt: 'Renee de Ruijter',
+    hours: 'Bereikbaar maandag t/m vrijdag, 9:00 - 17:00',
     form: {
       name: 'Naam',
-      company: 'Bedrijf (optioneel)',
+      company: 'Bedrijfsnaam',
       phone: 'Telefoonnummer',
       email: 'E-mailadres',
-      moment: 'Beste moment om te bellen (optioneel)',
-      message: 'Waar loop je tegenaan? (optioneel)',
-      submit: 'Bel mij terug',
+      required: 'verplicht',
+      submit: 'Bel mij terug!',
       sending: 'Versturen...',
       privacyPre: 'We gebruiken je gegevens alleen om je terug te bellen. Lees de',
       privacyLink: 'privacyverklaring',
-      okTitle: 'Dank je, we bellen je terug.',
-      okBody: 'We nemen zo snel mogelijk contact met je op.',
-      error: 'Versturen lukte niet. Probeer het opnieuw of stuur ons een WhatsApp.',
+      okTitle: 'Dank je, ik bel je snel terug.',
+      okBody: 'Ik neem zo snel mogelijk contact met je op.',
+      error: 'Versturen lukte niet. Probeer het opnieuw of stuur een WhatsApp.',
     },
-    note: 'Liever direct?',
   },
+
   faq: {
     h2: 'Of check de vragen die we vaker krijgen.',
     items: [
@@ -159,7 +158,7 @@ const nl = {
       },
       {
         q: 'Wat kost het?',
-        a: 'Dat hangt af van wat er uit de kennismaking of de AI-scan komt. We bespreken de kosten open en duidelijk voordat we starten. De kennismaking zelf is gratis.',
+        a: 'Op elke dienstpagina zie je wat het kost. Wat het voor jou precies wordt, hangt af van wat er uit de kennismaking of de AI-scan komt. Dat bespreken we open en duidelijk voordat we starten. De kennismaking zelf is gratis.',
       },
       {
         q: 'Bouwen jullie het voor me, of leer ik het zelf?',
@@ -179,32 +178,45 @@ const nl = {
       },
       {
         q: 'Hoe begint het?',
-        a: 'Laat je gegevens achter, dan bellen we je terug voor een gratis kennismaking van een halfuur. Daarin bespreken we waar je tegenaan loopt en of een AI-scan zinvol is.',
+        a: 'Laat je gegevens achter, dan bel ik je persoonlijk terug voor een gratis kennismaking. Daarin bespreken we waar je tegenaan loopt en wat bij je past.',
       },
     ],
   },
   final: {
     text: 'Het beste moment om te beginnen was gisteren. Het volgende beste moment is vandaag.',
-    cta: 'Laat je terugbellen',
+    cta: 'Begin vandaag nog',
   },
+
   footer: {
     built: 'vexai.nl, gebouwd in Rotterdam',
-    legal: 'Vexai · KvK 99776952 · Capelle aan den IJssel',
+    place: 'Capelle aan den IJssel (actief in Nederland en wereldwijd)',
+    kvk: 'KvK: 99776952',
+    vat: 'BTW: NL005409942B36',
+    blog: 'Blog',
     terms: 'Voorwaarden',
     contact: 'Contact',
     privacy: 'Privacy',
     cookies: 'Cookievoorkeuren',
     aria: 'Footer',
   },
+
   pill: {
-    plan: 'Bel mij terug',
-    aria: 'Direct contact',
+    aria: 'Direct contact via WhatsApp',
   },
+
   cookie: {
     text: 'Geen tracking- of advertentiecookies op deze site.',
     min: 'Alleen noodzakelijk',
     all: 'Oké',
     aria: 'Cookievoorkeuren',
+  },
+  page: {
+    ctaH2: 'Zullen we samen kijken wat AI voor jou kan doen?',
+    ctaBody: 'Laat je gegevens achter, dan bel ik je persoonlijk terug voor een gratis kennismaking. Je hoeft niets voor te bereiden.',
+    cta: 'Begin vandaag nog',
+    price: 'Investering',
+    includes: 'Wat je krijgt',
+    more: 'Meer lezen',
   },
   legal: {
     back: 'terug naar home',
@@ -215,21 +227,24 @@ export type Translations = typeof nl
 
 const en: Translations = {
   nav: {
-    services: 'services',
-    about: 'about us',
-    approach: 'approach',
-    cta: 'call me back',
-    top: 'Vexai, back to top',
+    services: 'Services',
+    about: 'About us',
+    faq: 'Questions',
+    contact: 'Contact',
+    servicesAll: 'All services',
+    top: 'Vexai, to home',
     menu: 'Main menu',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
     langLabel: 'Choose language',
   },
+
   hero: {
-    h1: 'AI that actually takes work off your hands.',
-    lead: 'First we look at where your business loses time or gets stuck. With an AI scan we turn that into a concrete plan. Then we build the AI agent or automation that does that work for you.',
-    cta: 'Request a call back',
+    h1: "What if AI didn't have to be complicated?",
+    lead: 'Vexai helps businesses in the Netherlands and worldwide, from the very first step to full AI implementation. Understandable, human and directly usable in your daily work.',
+    cta: 'Start today',
   },
+
   statement: {
     big: 'AI only becomes useful when it means less work for you.',
     subPre:
@@ -263,13 +278,13 @@ const en: Translations = {
     ],
   },
   founder: {
-    h2: "Believe me. I've been there myself.",
-    p1: 'Four years ago I wanted to learn a new skill and make my life with ADHD easier. My head was full of ideas, but admin, emails and planning drained my energy. I wanted more room to actually do something with those ideas.',
-    p2: 'So I dove into AI. No technical background, lots of trying, getting stuck and starting over. Today my own AI agents and automations take care of about 80% of my tedious work. What started for myself became Vexai when I noticed how many others needed the same thing.',
-    p3: "That's why I start with every business owner by asking the question I once asked myself: where does your energy go? Only then do we build something, and I explain it the way I would have wanted to hear it: in plain language.",
+    h2: 'Nice to meet you.',
+    body: "I'm Renee de Ruijter, founder of Vexai. What I learned about AI through plenty of trial and error, I now use to give business owners real time back, without the complicated fuss.",
+    link: 'Read my story',
     caption: 'Renee de Ruijter, founder of Vexai',
-    alt: 'Renee de Ruijter, founder of Vexai, in a bright studio',
+    alt: 'Renee de Ruijter, founder of Vexai',
   },
+
   pillars: {
     h2: 'The Vexai CAST system.',
     sub: 'A standalone chat waits for you to ask something. An AI that really runs along in your business knows you, knows what it may do, is connected to your systems and gets to work on its own. We set up those four parts for you.',
@@ -310,59 +325,55 @@ const en: Translations = {
     ],
   },
   offers: {
-    h2: 'From AI scan to an AI agent that works with you.',
-    sub: 'First the plan, then the build. Coaching and training are available as extras.',
-    scan: {
-      h3: 'AI scan',
-      tag: 'step 1',
-      body: 'We look inside your business, see where time leaks away and where AI really adds value. You get a concrete plan: what we can take over and in which order.',
-    },
-    build: {
-      h3: 'AI agents and automations',
-      tag: 'step 2',
-      body: 'Based on the plan we build an AI agent (Agent Studio) or automation that takes over recurring work, connected to your own systems.',
-      li: [
-        'Set up for your business and your way of working',
-        "Everything lives in files you own, so you're not locked into one AI provider",
-        "Afterwards we keep advising you and keep you up to date on what's new in AI",
-      ],
-    },
-    extrasLabel: 'As an extra',
-    extras: [
+    h2: 'How we help you with AI.',
+    sub: 'Four ways to get started with AI. Click through to see exactly what you get.',
+    more: 'Read more',
+    all: 'See all services',
+  },
+  examples: {
+    h2: 'What business owners use us for, among other things',
+    items: [
       {
-        h3: '1:1 coaching',
-        body: 'Working with AI in your own work, at your own pace.',
+        title: 'Inbox and follow-up',
+        body: 'Sorting incoming requests, preparing draft replies and keeping an eye on follow-up.',
       },
       {
-        h3: 'AI Kickstart',
-        body: 'A clear training on the basics of AI, for you or your team.',
+        title: 'Meetings and CRM',
+        body: 'Summarising call notes, updating customer details and recording next steps.',
       },
       {
-        h3: 'Team workshops',
-        body: 'A session with your team, using your own cases and materials.',
+        title: 'Quotes and documents',
+        body: 'Preparing standard documents, reports and briefings faster, in your own style.',
+      },
+      {
+        title: 'Recurring admin',
+        body: 'Connecting separate systems so you never have to enter anything twice.',
       },
     ],
   },
+
   contact: {
-    h2: 'What could AI take off your hands?',
-    sub: "Leave your details and we'll call you back for a free half-hour intro call. Together we'll look at where you're losing time and whether an AI scan makes sense. You don't need to prepare anything.",
+    h2: "Let's talk!",
+    sub: "Stuck on something, or curious how AI could make your work easier? Leave your details and I'll call you back personally for a free intro call. You don't need to prepare anything, being curious is enough.",
+    person: 'Renee de Ruijter, Founder of Vexai',
+    alt: 'Renee de Ruijter',
+    hours: 'Available Monday to Friday, 9:00 - 17:00 (CET)',
     form: {
       name: 'Name',
-      company: 'Company (optional)',
+      company: 'Company name',
       phone: 'Phone number',
       email: 'Email address',
-      moment: 'Best time to call (optional)',
-      message: "What's slowing you down? (optional)",
-      submit: 'Call me back',
+      required: 'required',
+      submit: 'Call me back!',
       sending: 'Sending...',
       privacyPre: 'We only use your details to call you back. Read the',
       privacyLink: 'privacy statement',
-      okTitle: "Thanks, we'll call you back.",
-      okBody: "We'll get in touch as soon as possible.",
-      error: "Sending didn't work. Please try again or send us a WhatsApp.",
+      okTitle: "Thanks, I'll call you back soon.",
+      okBody: "I'll get in touch as soon as possible.",
+      error: "Sending didn't work. Please try again or send a WhatsApp.",
     },
-    note: 'Prefer to reach out directly?',
   },
+
   faq: {
     h2: 'Or check the questions we get more often.',
     items: [
@@ -372,7 +383,7 @@ const en: Translations = {
       },
       {
         q: 'What does it cost?',
-        a: 'That depends on what comes out of the intro call or the AI scan. We discuss the costs openly and clearly before we start. The intro call itself is free.',
+        a: 'Every service page shows what it costs. What it comes to for you depends on what comes out of the intro call or the AI scan. We discuss that openly and clearly before we start. The intro call itself is free.',
       },
       {
         q: 'Do you build it for me, or do I learn it myself?',
@@ -392,32 +403,45 @@ const en: Translations = {
       },
       {
         q: 'How does it start?',
-        a: "Leave your details and we'll call you back for a free half-hour intro call. In it we discuss what you're stuck on and whether an AI scan makes sense.",
+        a: "Leave your details and I'll call you back personally for a free intro call. In it we discuss what you're stuck on and what fits you.",
       },
     ],
   },
   final: {
     text: 'The best time to start was yesterday. The next best time is today.',
-    cta: 'Request a call back',
+    cta: 'Start today',
   },
+
   footer: {
     built: 'vexai.nl, built in Rotterdam',
-    legal: 'Vexai · Chamber of Commerce (KvK) 99776952 · Capelle aan den IJssel',
+    place: 'Capelle aan den IJssel (active in the Netherlands and worldwide)',
+    kvk: 'Chamber of Commerce (KvK): 99776952',
+    vat: 'VAT: NL005409942B36',
+    blog: 'Blog',
     terms: 'Terms',
     contact: 'Contact',
     privacy: 'Privacy',
     cookies: 'Cookie preferences',
     aria: 'Footer',
   },
+
   pill: {
-    plan: 'Call me back',
-    aria: 'Direct contact',
+    aria: 'Direct contact via WhatsApp',
   },
+
   cookie: {
     text: 'No tracking or advertising cookies on this site.',
     min: 'Only necessary',
     all: 'OK',
     aria: 'Cookie preferences',
+  },
+  page: {
+    ctaH2: 'Shall we look together at what AI can do for you?',
+    ctaBody: "Leave your details and I'll call you back personally for a free intro call. You don't need to prepare anything.",
+    cta: 'Start today',
+    price: 'Investment',
+    includes: 'What you get',
+    more: 'Read more',
   },
   legal: {
     back: 'back to home',

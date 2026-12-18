@@ -1,4 +1,6 @@
 import { translations, type Lang } from '../i18n/translations'
+import { services } from '../i18n/pages'
+import { PAGES, type ServiceKey } from '../routes'
 
 const SITE = 'https://vexai.nl'
 const SOCIALS = [
@@ -20,7 +22,7 @@ export function homeJsonLd(lang: Lang) {
         url: `${SITE}/`,
         logo: `${SITE}/icon-512.png`,
         image: `${SITE}/img/og.jpg`,
-        email: 'renee@vexai.nl',
+        email: 'afspraken@vexai.nl',
         telephone: '+31613264124',
         description:
           lang === 'en'
@@ -56,5 +58,42 @@ export function homeJsonLd(lang: Lang) {
         })),
       },
     ],
+  }
+}
+
+/** Service structured data for a service page. Prices excl. VAT, "from" price as the minimum. */
+export function serviceJsonLd(key: ServiceKey, lang: Lang) {
+  const s = services[lang][key]
+  const url = SITE + PAGES[key][lang]
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: s.name,
+    serviceType: s.name,
+    description: s.description,
+    url,
+    inLanguage: lang,
+    provider: {
+      '@type': 'Organization',
+      '@id': `${SITE}/#organization`,
+      name: 'Vexai',
+      url: `${SITE}/`,
+    },
+    areaServed: [
+      { '@type': 'Country', name: 'Nederland' },
+      { '@type': 'Place', name: lang === 'en' ? 'Worldwide' : 'Wereldwijd' },
+    ],
+    offers: {
+      '@type': 'Offer',
+      url,
+      priceCurrency: 'EUR',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: s.fromPrice,
+        priceCurrency: 'EUR',
+        valueAddedTaxIncluded: false,
+      },
+    },
   }
 }

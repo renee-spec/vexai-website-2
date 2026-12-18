@@ -1,32 +1,28 @@
-// Prerenders every route to static HTML after `vite build` + the SSR build.
-// Each page gets its own <html lang>, title, meta description, og tags, canonical,
-// hreflang and (homepages) JSON-LD, plus the full rendered body.
+// Prerenders every route to static HTML after `vite build` + the SSR build, and writes
+// dist/sitemap.xml and the page rewrites in dist/_redirects from the same route table.
+// Each page gets its own <html lang>, title, meta description, robots, og tags, canonical,
+// hreflang, JSON-LD (where the page provides it) and the full rendered body.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
-const { render } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href)
+const { render, PAGES, SITE } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href)
 
-// route -> output file (Netlify _redirects maps the clean URLs onto these files)
-const ROUTES = [
-  ['/', 'index.html'],
-  ['/en', 'en.html'],
-  ['/voorwaarden', 'voorwaarden.html'],
-  ['/privacy', 'privacy.html'],
-  ['/en/terms', 'en/terms.html'],
-  ['/en/privacy', 'en/privacy.html'],
-  ['/404', '404.html'],
-]
+const fileFor = (route) => (route === '/' ? 'index.html' : `${route.slice(1)}.html`)
+const routes = Object.values(PAGES).flatMap((p) => [p.nl, p.en])
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-function headFor(seo, jsonLd) {
+function headFor(seo) {
   const lines = [
     `<title>${esc(seo.title)}</title>`,
     `<meta name="description" content="${esc(seo.description)}" />`,
+  ]
+  if (seo.robots) lines.push(`<meta name="robots" content="${esc(seo.robots)}" />`)
+  lines.push(
     `<meta property="og:title" content="${esc(seo.title)}" />`,
     `<meta property="og:description" content="${esc(seo.description)}" />`,
     `<meta property="og:url" content="${esc(seo.canonical)}" />`,
@@ -35,10 +31,10 @@ function headFor(seo, jsonLd) {
     `<link rel="alternate" hreflang="nl" href="${esc(seo.alternates.nl)}" />`,
     `<link rel="alternate" hreflang="en" href="${esc(seo.alternates.en)}" />`,
     `<link rel="alternate" hreflang="x-default" href="${esc(seo.alternates.xDefault)}" />`,
-  ]
-  if (jsonLd) {
+  )
+  if (seo.jsonLd) {
     // escape "<" so the JSON can never close the script tag
-    const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
+    const json = JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')
     lines.push(`<script type="application/ld+json">${json}</script>`)
   }
   return lines.join('\n    ')
@@ -49,18 +45,57 @@ if (!template.includes('<!--seo:start-->') || !template.includes('<!--app-->')) 
   throw new Error('index.html template markers missing')
 }
 
-for (const [route, file] of ROUTES) {
-  const { html, seo, jsonLd } = render(route)
+function write(route, file, extraHead = '') {
+  const { html, seo } = render(route)
   if (!seo) throw new Error(`no SEO data for ${route}`)
-  let page = template
+  const page = template
     .replace(/<html lang="[^"]*"/, `<html lang="${seo.lang}"`)
-    .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, headFor(seo, jsonLd))
+    .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, headFor(seo))
     .replace('<div id="root"><!--app--></div>', `<div id="root" data-route="${route}">${html}</div>`)
-  if (route === '/404') page = page.replace('<head>', '<head>\n    <meta name="robots" content="noindex" />')
+    .replace('<head>', `<head>${extraHead}`)
   const out = path.join(dist, file)
   fs.mkdirSync(path.dirname(out), { recursive: true })
   fs.writeFileSync(out, page)
-  console.log(`prerendered ${route.padEnd(12)} -> dist/${file}`)
+  console.log(`prerendered ${route.padEnd(22)} -> dist/${file}`)
 }
+
+for (const route of routes) write(route, fileFor(route))
+write('/404', '404.html', '\n    <meta name="robots" content="noindex" />')
+
+// sitemap: every indexable page, with NL/EN alternates and the build date as lastmod
+const today = new Date().toISOString().slice(0, 10)
+const urls = Object.values(PAGES)
+  .filter((p) => !p.noindex)
+  .flatMap((p) =>
+    [p.nl, p.en].map(
+      (loc) => `  <url>
+    <loc>${SITE}${loc}</loc>
+    <lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="${SITE}${p.nl}" />
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${p.en}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${p.nl}" />
+  </url>`,
+    ),
+  )
+fs.writeFileSync(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join('\n')}
+</urlset>
+`,
+)
+console.log(`sitemap.xml: ${urls.length} urls`)
+
+// _redirects: keep the hand-written rules, then map every clean URL onto its file, then the 404
+const redirects = path.join(dist, '_redirects')
+const rewrites = routes
+  .filter((r) => r !== '/')
+  .map((r) => `${r.padEnd(24)} /${fileFor(r).padEnd(28)} 200`)
+fs.writeFileSync(
+  redirects,
+  fs.readFileSync(redirects, 'utf8').trimEnd() +
+    `\n\n# Prerendered pages (generated by scripts/prerender.mjs)\n${rewrites.join('\n')}\n\n# Everything else: the prerendered 404 page, served with a real HTTP 404\n/*                       /404.html                    404\n`,
+)
 
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true })

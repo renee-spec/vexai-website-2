@@ -7,6 +7,10 @@ export interface SeoOptions {
   description: string
   canonical: string
   alternates: { nl: string; en: string; xDefault: string }
+  /** e.g. 'noindex, follow' */
+  robots?: string
+  /** structured data, written into the static HTML by the prerender step */
+  jsonLd?: object
 }
 
 /**
@@ -42,8 +46,11 @@ function upsertLink(rel: string, href: string, hreflang?: string) {
 export function useSeo(opts: SeoOptions) {
   const sink = useContext(SeoSink)
   if (sink) sink.push(opts)
-  const { lang, title, description, canonical, alternates } = opts
+  const { lang, title, description, canonical, alternates, robots } = opts
   useEffect(() => {
+    const robotsEl = document.head.querySelector('meta[name="robots"]')
+    if (robots) upsertMeta('name', 'robots', robots)
+    else robotsEl?.remove()
     document.documentElement.lang = lang
     document.title = title
     upsertMeta('name', 'description', description)

@@ -2,12 +2,4 @@
 /telefoon-ai     https://vexai.nl/  301!
 /telefoon-ai/    https://vexai.nl/  301!
 
-# Prerendered pages (static HTML per route, served with HTTP 200)
-/en              /en.html           200
-/voorwaarden     /voorwaarden.html  200
-/privacy         /privacy.html      200
-/en/terms        /en/terms.html     200
-/en/privacy      /en/privacy.html   200
-
-# Everything else: the prerendered 404 page, served with a real HTTP 404
-/*               /404.html          404
+# The page rewrites and the 404 rule are appended at build time by scripts/prerender.mjs

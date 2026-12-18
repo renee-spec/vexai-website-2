@@ -244,7 +244,7 @@ export const terms: Record<Lang, TermsDoc> = {
       'Vexai',
       'Renee de Ruijter',
       'Scheldedal 106, 2904HG Capelle aan den IJssel',
-      'renee@vexai.nl',
+      'afspraken@vexai.nl',
       'KvK: 99776952 · Vestigingsnummer: 000064825647',
     ],
   },
@@ -470,7 +470,7 @@ export const terms: Record<Lang, TermsDoc> = {
       'Vexai',
       'Renee de Ruijter',
       'Scheldedal 106, 2904HG Capelle aan den IJssel',
-      'renee@vexai.nl',
+      'afspraken@vexai.nl',
       'Chamber of Commerce (KvK): 99776952 · Establishment number: 000064825647',
     ],
   },
@@ -484,7 +484,7 @@ export const privacy: Record<Lang, PrivacyDoc> = {
       {
         h: 'Wie is verantwoordelijk',
         body: [
-          'Vexai, eenmanszaak van Renee de Ruijter, Scheldedal 106, 2904HG Capelle aan den IJssel. KvK 99776952 (hoofdvestiging, vestigingsnummer 000064825647). Vragen over privacy: renee@vexai.nl.',
+          'Vexai, eenmanszaak van Renee de Ruijter, Scheldedal 106, 2904HG Capelle aan den IJssel. KvK 99776952 (hoofdvestiging, vestigingsnummer 000064825647). Vragen over privacy: afspraken@vexai.nl.',
         ],
       },
       {
@@ -492,7 +492,7 @@ export const privacy: Record<Lang, PrivacyDoc> = {
         body: [
           'Vexai verwerkt alleen de gegevens die je zelf aan ons geeft:',
           [
-            '**Terugbelformulier op de website**: je naam, telefoonnummer, e-mailadres en wat je zelf verder invult (bedrijf, beste belmoment, je vraag).',
+            '**Terugbelformulier op de website**: je naam, bedrijfsnaam, telefoonnummer en e-mailadres.',
             '**Contact per e-mail of WhatsApp**: je bericht en je contactgegevens (e-mailadres of telefoonnummer).',
           ],
         ],
@@ -539,7 +539,7 @@ export const privacy: Record<Lang, PrivacyDoc> = {
       {
         h: 'Je rechten',
         body: [
-          'Je mag je gegevens inzien, laten verbeteren of laten verwijderen. Je kunt de verwerking laten beperken, je gegevens opvragen in een overdraagbaar formaat en bezwaar maken tegen verwerking op grond van gerechtvaardigd belang. Gegeven toestemming kun je altijd intrekken. Mail naar renee@vexai.nl, dan reageren we binnen een maand.',
+          'Je mag je gegevens inzien, laten verbeteren of laten verwijderen. Je kunt de verwerking laten beperken, je gegevens opvragen in een overdraagbaar formaat en bezwaar maken tegen verwerking op grond van gerechtvaardigd belang. Gegeven toestemming kun je altijd intrekken. Mail naar afspraken@vexai.nl, dan reageren we binnen een maand.',
         ],
       },
       {
@@ -557,7 +557,7 @@ export const privacy: Record<Lang, PrivacyDoc> = {
       {
         h: 'Who is responsible',
         body: [
-          'Vexai, a sole proprietorship (eenmanszaak) of Renee de Ruijter, Scheldedal 106, 2904HG Capelle aan den IJssel, the Netherlands. Chamber of Commerce (KvK) 99776952 (principal establishment, establishment number 000064825647). Questions about privacy: renee@vexai.nl.',
+          'Vexai, a sole proprietorship (eenmanszaak) of Renee de Ruijter, Scheldedal 106, 2904HG Capelle aan den IJssel, the Netherlands. Chamber of Commerce (KvK) 99776952 (principal establishment, establishment number 000064825647). Questions about privacy: afspraken@vexai.nl.',
         ],
       },
       {
@@ -565,7 +565,7 @@ export const privacy: Record<Lang, PrivacyDoc> = {
         body: [
           'Vexai only processes the data you give us yourself:',
           [
-            '**Call-back form on the website**: your name, phone number, email address and anything you add yourself (company, best time to call, your question).',
+            '**Call-back form on the website**: your name, company name, phone number and email address.',
             '**Contact by email or WhatsApp**: your message and your contact details (email address or phone number).',
           ],
         ],
@@ -612,7 +612,7 @@ export const privacy: Record<Lang, PrivacyDoc> = {
       {
         h: 'Your rights',
         body: [
-          'You may access your data, have it corrected or deleted. You can have the processing restricted, request your data in a portable format and object to processing on the basis of legitimate interest. Consent given can always be withdrawn. Email renee@vexai.nl and we will respond within a month.',
+          'You may access your data, have it corrected or deleted. You can have the processing restricted, request your data in a portable format and object to processing on the basis of legitimate interest. Consent given can always be withdrawn. Email afspraken@vexai.nl and we will respond within a month.',
         ],
       },
       {

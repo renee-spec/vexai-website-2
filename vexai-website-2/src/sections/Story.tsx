@@ -1,27 +1,27 @@
+import { Link } from 'react-router'
 import SplitChars from '../components/SplitChars'
+import { path } from '../routes'
 import { useLang } from '../i18n'
 
 export function Founder() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   return (
     <section id="over-ons">
-      <div className="wrap story">
-        <div className="copy">
-          <SplitChars as="h2" className="h2" text={t.founder.h2} />
-          <p className="rv">{t.founder.p1}</p>
-          <p className="rv" style={{ ['--rvd' as string]: '80ms' }}>
-            {t.founder.p2}
-          </p>
-          <p className="rv" style={{ ['--rvd' as string]: '160ms' }}>
-            {t.founder.p3}
-          </p>
-        </div>
-        <figure className="rv" style={{ ['--rvd' as string]: '120ms' }}>
+      <div className="wrap teaser">
+        <figure className="rv">
           <div className="frame">
             <img src="/img/founder.jpg" alt={t.founder.alt} loading="lazy" />
           </div>
-          <figcaption>{t.founder.caption}</figcaption>
         </figure>
+        <div className="copy">
+          <SplitChars as="h2" className="h2" text={t.founder.h2} />
+          <p className="rv">{t.founder.body}</p>
+          <p className="rv">
+            <Link className="teaser-link" to={path('about', lang)}>
+              {t.founder.link} →
+            </Link>
+          </p>
+        </div>
       </div>
     </section>
   )

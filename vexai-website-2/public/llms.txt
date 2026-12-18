@@ -1,36 +1,37 @@
 # Vexai
 
-> Vexai helpt ondernemers in Nederland om werk dat steeds terugkomt over te laten aan AI. We beginnen niet met een standaard product, maar bij het probleem: met een AI-scan kijken we waar een bedrijf tijd verliest of vastloopt en maken we een concreet plan. Daarna bouwen we een AI agent of automatisering die dat werk overneemt, ingericht op het bedrijf van de klant.
+> Vexai helpt bedrijven in Nederland en wereldwijd met AI, van de eerste stap tot volledige AI-implementatie. Begrijpelijk, menselijk en direct toepasbaar in het dagelijkse werk. We beginnen altijd bij het werk van de ondernemer en kijken samen waar AI echt tijd oplevert.
 
-Vexai is opgericht door Renee de Ruijter en is gevestigd in Capelle aan den IJssel (KvK 99776952). We werken voor ondernemers, zzp'ers, het mkb en teams in heel Nederland.
+Vexai is opgericht door Renee de Ruijter en is gevestigd in Capelle aan den IJssel (KvK 99776952, btw NL005409942B36). We werken voor ondernemers, zzp'ers, het mkb en teams, in Nederland en wereldwijd. Alle prijzen zijn exclusief btw.
 
-## Aanpak
+## Diensten
 
-- AI-scan: we kijken mee in het bedrijf, zien waar tijd weglekt en waar AI echt waarde toevoegt, en maken een concreet plan.
-- AI agents en automatiseringen: op basis van het plan bouwen we een AI agent (Agent Studio) of automatisering die terugkerend werk overneemt, gekoppeld aan de eigen systemen van de klant. Wat we bouwen staat in bestanden die van de klant zijn, dus geen vastzitten aan één AI-leverancier.
-- Advies: we blijven adviseren en houden klanten op de hoogte van wat er nieuw is in AI.
-- Als aanvulling: 1:1 coaching, AI Kickstart (training) en team workshops.
+- [AI-scan](https://vexai.nl/ai-scan): een bezoek van 1 tot 1,5 uur (op kantoor of via Google Meet) en daarna een overzicht in gewone taal van waar AI het meeste tijd oplevert. €500. Bij een bezoek op locatie €0,25/km reiskosten. Ga je verder met een AI agent, dan gaat de €500 volledig van de setupkosten af.
+- [AI agents](https://vexai.nl/ai-agents): een AI agent die het bedrijf kent, gekoppeld is aan de eigen tools en terugkerend werk oppakt, ingericht met het CAST-systeem. Solo €1.500, Business €3.000. Optioneel ondersteuning en doorontwikkeling €195 per maand, maandelijks opzegbaar.
+- [AI automatiseringen](https://vexai.nl/ai-automatiseringen): gerichte automatiseringen tussen bestaande tools. Eenvoudig vanaf €750, middelgroot €1.250, complex €2.500.
+- [AI consultancy](https://vexai.nl/ai-consultancy): 1:1 AI-advies en sparring (€150 per uur) en team workshops tot 8 personen (halve dag €650, hele dag €1.150).
 
 ## Het CAST-systeem
 
-Het verschil tussen een losse chat en een AI die echt meedraait in een bedrijf zit in vier onderdelen:
+Het verschil tussen een losse chat en een AI agent die echt meedraait in een bedrijf zit in vier onderdelen:
 
-- Context: wat de agent weet over de ondernemer, het bedrijf, de klanten en de manier van werken.
-- Abilities: wat de agent kan en mag doen.
+- Context: wat de agent weet over de ondernemer, het bedrijf, de klanten en de manier van communiceren.
+- Abilities: wat de agent zelf mag doen, wat hij mag voorbereiden en waar hij om akkoord vraagt.
 - Software: de tools en systemen waaraan de agent gekoppeld is.
-- Timing: wanneer de agent automatisch aan het werk gaat, op vaste momenten of na een trigger.
+- Timing: vaste momenten en triggers waarop de agent automatisch aan de slag gaat.
+
+Alles wat Vexai bouwt staat in bestanden die van de klant zijn, zonder lock-in.
 
 ## Pagina's
 
-- [Home (Nederlands)](https://vexai.nl/): aanpak, aanbod, veelgestelde vragen en terugbelformulier
-- [Home (English)](https://vexai.nl/en): the same page in English
-- [Algemene voorwaarden](https://vexai.nl/voorwaarden)
-- [Privacyverklaring](https://vexai.nl/privacy)
-- [Terms and conditions (English)](https://vexai.nl/en/terms)
-- [Privacy statement (English)](https://vexai.nl/en/privacy)
+- [Home](https://vexai.nl/) en [English](https://vexai.nl/en)
+- [Diensten](https://vexai.nl/diensten) en [Services](https://vexai.nl/en/services)
+- [Over Vexai](https://vexai.nl/over-ons) en [About](https://vexai.nl/en/about)
+- [AI scan (EN)](https://vexai.nl/en/ai-scan), [AI agents (EN)](https://vexai.nl/en/ai-agents), [AI automations (EN)](https://vexai.nl/en/ai-automations), [AI consultancy (EN)](https://vexai.nl/en/ai-consultancy)
+- [Algemene voorwaarden](https://vexai.nl/voorwaarden) en [Privacyverklaring](https://vexai.nl/privacy)
 
 ## Contact
 
-- E-mail: renee@vexai.nl
-- Telefoon en WhatsApp: +31 6 13264124
+- E-mail: afspraken@vexai.nl
+- Telefoon en WhatsApp: +31 6 13264124 (maandag t/m vrijdag, 9:00 - 17:00)
 - LinkedIn: https://www.linkedin.com/in/renee-de-ruijter-758788105/
