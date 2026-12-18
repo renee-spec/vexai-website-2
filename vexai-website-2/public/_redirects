@@ -1,5 +1,1 @@
-# Old pages
-/telefoon-ai     https://vexai.nl/  301!
-/telefoon-ai/    https://vexai.nl/  301!
-
 # The page rewrites and the 404 rule are appended at build time by scripts/prerender.mjs
